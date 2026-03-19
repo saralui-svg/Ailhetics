@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AILHETICS — Performance Redefined</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@300;400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+[data-theme="dark"]{--bg:#050507;--surface:#0d0d12;--card:#111118;--text:#e8e8f0;--muted:#6b6b80;--border:rgba(0,245,160,.15);--nav-bg:rgba(5,5,7,.9);--grid:rgba(0,245,160,.022);}
+[data-theme="light"]{--bg:#eff2ef;--surface:#e2e6e3;--card:#fff;--text:#0a0f0a;--muted:#556358;--border:rgba(0,140,80,.18);--nav-bg:rgba(239,242,239,.92);--grid:rgba(0,140,80,.055);}
+:root{--accent:#00f5a0;--accent2:#00d4ff;--danger:#ff3c5a;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;overflow-x:hidden;cursor:none;transition:background .4s,color .4s;}
+.cursor{width:10px;height:10px;background:var(--accent);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;mix-blend-mode:difference;}
+.cursor-ring{width:36px;height:36px;border:1px solid var(--accent);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;opacity:.5;}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:0;}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:.85rem 3rem;backdrop-filter:blur(20px);background:var(--nav-bg);border-bottom:1px solid var(--border);transition:background .4s;}
+.nav-logo a{display:flex;align-items:center;}
+.nav-logo img{height:52px;width:auto;filter:drop-shadow(0 0 12px rgba(0,245,160,.3));transition:filter .3s;}
+[data-theme="light"] .nav-logo img{filter:drop-shadow(0 0 8px rgba(0,140,80,.2)) brightness(.8);}
+.nav-logo img:hover{filter:drop-shadow(0 0 22px rgba(0,245,160,.6));}
+nav ul{list-style:none;display:flex;gap:1.8rem;align-items:center;}
+nav a{text-decoration:none;color:var(--muted);font-size:.78rem;letter-spacing:2px;text-transform:uppercase;font-weight:600;transition:color .3s;position:relative;}
+nav a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--accent);transition:width .3s;}
+nav a:hover{color:var(--accent);}
+nav a:hover::after{width:100%;}
+.nav-cta{border:1px solid var(--accent)!important;color:var(--accent)!important;padding:.4rem 1.1rem;font-family:'Share Tech Mono',monospace;font-size:.68rem!important;cursor:none;transition:all .3s!important;}
+.nav-cta:hover{background:var(--accent)!important;color:var(--bg)!important;}
+.nav-cta::after{display:none!important;}
+.toggle-wrap{display:flex;align-items:center;gap:.45rem;}
+.toggle-lbl{font-family:'Share Tech Mono',monospace;font-size:.56rem;color:var(--muted);letter-spacing:1px;}
+.theme-btn{background:var(--card);border:1px solid var(--border);width:38px;height:20px;border-radius:10px;cursor:none;position:relative;}
+.theme-btn::after{content:'';position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--accent);transition:transform .3s;}
+[data-theme="light"] .theme-btn::after{transform:translateX(16px);}
+
+/* ── HERO ── */
+#hero{min-height:100vh;display:flex;align-items:center;position:relative;padding:0 4rem;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 70% 50%,rgba(0,212,255,.06) 0%,transparent 60%),radial-gradient(ellipse 50% 80% at 20% 80%,rgba(0,245,160,.05) 0%,transparent 50%);}
+[data-theme="light"] .hero-bg{background:radial-gradient(ellipse 80% 60% at 70% 50%,rgba(0,180,200,.07) 0%,transparent 60%),radial-gradient(ellipse 50% 80% at 20% 80%,rgba(0,160,90,.06) 0%,transparent 50%);}
+.hero-scan{position:absolute;left:0;top:50%;width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.07;animation:scan 5s ease-in-out infinite;}
+@keyframes scan{0%,100%{top:15%;opacity:0;}50%{top:85%;opacity:.14;}}
+.hero-logo-bg{position:absolute;right:2rem;top:50%;transform:translateY(-50%);width:clamp(260px,28vw,420px);opacity:.15;filter:drop-shadow(0 0 40px rgba(0,245,160,.18));animation:floatl 6s ease-in-out infinite;pointer-events:none;}
+[data-theme="light"] .hero-logo-bg{opacity:.08;}
+@keyframes floatl{0%,100%{transform:translateY(-50%);}50%{transform:translateY(-52%) translateX(-8px);}}
+.hero-content{position:relative;z-index:1;max-width:720px;}
+.hero-tag{font-family:'Share Tech Mono',monospace;font-size:.7rem;color:var(--accent);letter-spacing:3px;margin-bottom:1.4rem;display:flex;align-items:center;gap:.6rem;}
+.hero-tag::before{content:'';width:28px;height:1px;background:var(--accent);}
+h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(3.8rem,9vw,8.5rem);line-height:.9;letter-spacing:2px;margin-bottom:1.4rem;}
+h1 .l1{display:block;color:var(--text);}
+h1 .l2{display:block;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+h1 .l3{display:block;color:var(--muted);font-size:52%;}
+.hero-desc{font-size:1rem;color:var(--muted);max-width:450px;line-height:1.85;margin-bottom:2.5rem;font-weight:300;}
+.hero-btns{display:flex;gap:1.2rem;flex-wrap:wrap;}
+.btn-primary{display:inline-flex;align-items:center;gap:.6rem;background:var(--accent);color:#050507;padding:.88rem 2.1rem;font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:3px;text-decoration:none;transition:all .3s;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));}
+.btn-primary:hover{background:var(--accent2);box-shadow:0 0 32px rgba(0,245,160,.3);transform:translateY(-2px);}
+.btn-secondary{display:inline-flex;align-items:center;gap:.6rem;border:1px solid var(--border);color:var(--text);padding:.88rem 2.1rem;font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:3px;text-decoration:none;transition:all .3s;}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent);}
+.hero-stats{position:absolute;right:4rem;bottom:3rem;display:flex;flex-direction:column;gap:1.2rem;text-align:right;}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--accent);line-height:1;}
+.stat-lbl{font-family:'Share Tech Mono',monospace;font-size:.56rem;color:var(--muted);letter-spacing:2px;}
+
+/* ── SECTION COMMONS ── */
+section{position:relative;z-index:1;}
+.sec-hdr{text-align:center;margin-bottom:4rem;}
+.sec-tag{font-family:'Share Tech Mono',monospace;font-size:.66rem;color:var(--accent);letter-spacing:4px;text-transform:uppercase;margin-bottom:.7rem;display:block;}
+.sec-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.2rem,4.5vw,3.8rem);letter-spacing:3px;color:var(--text);}
+.sec-title span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.sec-subtitle{font-size:1rem;color:var(--muted);margin-top:.75rem;font-weight:300;max-width:500px;margin-left:auto;margin-right:auto;line-height:1.75;}
+
+/* ── SERVICES ── */
+#services{padding:8rem 0;background:linear-gradient(180deg,var(--bg) 0%,var(--surface) 100%);transition:background .4s;}
+
+.svc-feature{display:grid;grid-template-columns:1fr 1fr;margin-bottom:1.5px;}
+.svc-feature-img{position:relative;overflow:hidden;min-height:420px;}
+.svc-feature-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease,filter .4s;filter:brightness(.7);}
+[data-theme="light"] .svc-feature-img img{filter:brightness(.82);}
+.svc-feature-img:hover img{transform:scale(1.04);}
+.svc-feature-img-ov{position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,245,160,.1) 0%,transparent 60%);}
+.svc-feature-content{background:var(--card);padding:4rem 3.5rem;display:flex;flex-direction:column;justify-content:center;transition:background .4s;}
+.svc-feature-num{font-family:'Share Tech Mono',monospace;font-size:.6rem;color:var(--accent);letter-spacing:4px;margin-bottom:.9rem;opacity:.7;}
+.svc-feature-name{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;letter-spacing:3px;color:var(--text);line-height:1;margin-bottom:1.1rem;}
+.svc-feature-name span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.svc-feature-desc{color:var(--muted);font-size:.95rem;line-height:1.85;font-weight:300;margin-bottom:1.8rem;}
+.svc-feature-list{list-style:none;display:flex;flex-direction:column;gap:.6rem;margin-bottom:1.8rem;}
+.svc-feature-list li{display:flex;align-items:center;gap:.75rem;font-size:.88rem;color:var(--text);font-weight:600;}
+.svc-feature-list li::before{content:'▸';color:var(--accent);font-size:.72rem;flex-shrink:0;}
+.svc-btn{display:inline-flex;align-items:center;gap:.6rem;background:transparent;border:1px solid var(--accent);color:var(--accent);padding:.75rem 2rem;font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:3px;text-decoration:none;transition:all .3s;align-self:flex-start;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));}
+.svc-btn:hover{background:var(--accent);color:var(--bg);}
+
+.svc-subgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;background:var(--border);}
+.svc-sub{background:var(--card);position:relative;overflow:hidden;transition:all .35s;}
+.svc-sub:hover{background:var(--surface);}
+.svc-sub::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .4s;}
+.svc-sub:hover::after{width:100%;}
+.svc-sub-img{width:100%;height:210px;object-fit:cover;display:block;transition:transform .5s,filter .4s;filter:brightness(.68);}
+[data-theme="light"] .svc-sub-img{filter:brightness(.8);}
+.svc-sub:hover .svc-sub-img{transform:scale(1.04);filter:brightness(.82);}
+.svc-sub-body{padding:1.6rem 1.5rem;}
+.svc-sub-num{font-family:'Share Tech Mono',monospace;font-size:.55rem;color:var(--accent);letter-spacing:3px;margin-bottom:.5rem;opacity:.6;}
+.svc-sub-name{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:2px;color:var(--text);margin-bottom:.6rem;}
+.svc-sub-desc{color:var(--muted);font-size:.84rem;line-height:1.75;font-weight:300;}
+.svc-sub-tags{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.8rem;}
+.stag{background:rgba(0,245,160,.07);border:1px solid rgba(0,245,160,.15);color:var(--accent);padding:.18rem .55rem;font-family:'Share Tech Mono',monospace;font-size:.52rem;letter-spacing:1px;}
+[data-theme="light"] .stag{background:rgba(0,140,80,.07);}
+
+.svc-cta-banner{background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:2.8rem 4rem;display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap;margin-top:1.5px;transition:background .4s;}
+.svc-cta-txt{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.4rem,3vw,2.3rem);letter-spacing:3px;color:var(--text);}
+.svc-cta-txt span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.svc-cta-sub{font-family:'Share Tech Mono',monospace;font-size:.62rem;color:var(--muted);letter-spacing:2px;margin-top:.45rem;}
+
+/* ── FEATURED PRODUCTS ── */
+#featured{padding:8rem 4rem;background:var(--bg);transition:background .4s;}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.5px;background:var(--border);}
+.feat-card{background:var(--card);position:relative;overflow:hidden;transition:all .32s;display:flex;flex-direction:column;cursor:none;}
+.feat-card:hover{background:#16161f;transform:translateY(-3px);box-shadow:0 12px 35px rgba(0,0,0,.4);}
+[data-theme="light"] .feat-card:hover{background:#f0f4f0;}
+.feat-card::before{content:'';position:absolute;top:0;left:0;width:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .4s;z-index:2;}
+.feat-card:hover::before{width:100%;}
+.feat-badge{position:absolute;top:.8rem;left:.8rem;z-index:3;font-family:'Share Tech Mono',monospace;font-size:.52rem;letter-spacing:2px;padding:.24rem .54rem;}
+.feat-badge.hot{background:var(--danger);color:#fff;}
+.feat-badge.new{background:var(--accent);color:#050507;}
+.feat-badge.off{background:#f5a623;color:#050507;}
+.feat-img{width:100%;height:195px;position:relative;overflow:hidden;flex-shrink:0;background:var(--surface);}
+.feat-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .55s,filter .4s;filter:brightness(.78);}
+[data-theme="light"] .feat-img img{filter:brightness(.88);}
+.feat-card:hover .feat-img img{transform:scale(1.07);filter:brightness(.95);}
+.feat-info{padding:1.05rem;display:flex;flex-direction:column;gap:.38rem;flex:1;}
+.feat-cat{font-family:'Share Tech Mono',monospace;font-size:.5rem;color:var(--accent);letter-spacing:3px;opacity:.7;}
+.feat-name{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:2px;color:var(--text);line-height:1.1;}
+.feat-desc{font-size:.79rem;color:var(--muted);line-height:1.62;font-weight:300;flex:1;}
+.feat-footer{padding:.85rem 1.05rem;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:var(--surface);transition:background .4s;}
+.feat-price{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--accent);letter-spacing:1px;}
+.feat-btn{display:inline-flex;align-items:center;gap:.5rem;background:transparent;border:1px solid var(--accent);color:var(--accent);padding:.45rem .95rem;font-family:'Bebas Neue',sans-serif;font-size:.82rem;letter-spacing:2px;text-decoration:none;transition:all .3s;clip-path:polygon(0 0,calc(100% - 6px) 0,100% 6px,100% 100%,6px 100%,0 calc(100% - 6px));}
+.feat-btn:hover{background:var(--accent);color:var(--bg);}
+
+/* ── GALLERY ── */
+#gallery{padding:8rem 0;background:var(--surface);transition:background .4s;}
+.gal-wrap{padding:0 4rem;}
+.gal-grid{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:280px 200px;gap:4px;}
+.gal-item{position:relative;overflow:hidden;background:var(--card);}
+.gal-item:nth-child(1){grid-column:span 5;grid-row:span 2;}
+.gal-item:nth-child(2){grid-column:span 4;}
+.gal-item:nth-child(3){grid-column:span 3;}
+.gal-item:nth-child(4){grid-column:span 3;}
+.gal-item:nth-child(5){grid-column:span 4;}
+.gal-img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease,filter .4s;filter:brightness(.7);}
+[data-theme="light"] .gal-img{filter:brightness(.82);}
+.gal-item:hover .gal-img{transform:scale(1.07);filter:brightness(.9);}
+.gal-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.72));opacity:0;transition:opacity .4s;display:flex;align-items:flex-end;padding:1.2rem;}
+.gal-item:hover .gal-overlay{opacity:1;}
+.gal-lbl{font-family:'Share Tech Mono',monospace;font-size:.65rem;color:var(--accent);letter-spacing:2px;}
+
+/* ── AI SECTION ── */
+#ai-sec{padding:8rem 4rem;background:var(--bg);transition:background .4s;}
+.ai-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+.ai-txt .sec-hdr{text-align:left;margin-bottom:1.5rem;}
+.ai-desc{color:var(--muted);line-height:1.9;font-size:.95rem;font-weight:300;margin-bottom:1.8rem;}
+.ai-feats{list-style:none;display:flex;flex-direction:column;gap:.8rem;margin-bottom:1.8rem;}
+.ai-feats li{display:flex;align-items:center;gap:.8rem;font-size:.88rem;color:var(--text);font-weight:600;letter-spacing:1px;}
+.ai-feats li::before{content:'▸';color:var(--accent);font-size:.72rem;}
+.ai-mock{background:var(--card);border:1px solid var(--border);box-shadow:0 0 50px rgba(0,245,160,.07);transition:background .4s;}
+.mock-hdr{background:var(--surface);padding:.85rem 1.3rem;display:flex;align-items:center;gap:.55rem;border-bottom:1px solid var(--border);transition:background .4s;}
+.mdot{width:7px;height:7px;border-radius:50%;}
+.mr{background:var(--danger)}.my{background:#f5a623}.mg{background:var(--accent)}
+.mock-ttl{font-family:'Share Tech Mono',monospace;font-size:.62rem;color:var(--muted);letter-spacing:2px;margin-left:auto;}
+.mock-body{padding:1.2rem;display:flex;flex-direction:column;gap:.9rem;min-height:240px;}
+.cmsg{display:flex;gap:.55rem;align-items:flex-start;}
+.cav{width:25px;height:25px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.62rem;font-family:'Share Tech Mono',monospace;}
+.cav-ai{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#050507;}
+.cav-u{background:var(--surface);border:1px solid var(--border);color:var(--muted);}
+.cbbl{background:var(--surface);border:1px solid var(--border);padding:.6rem .85rem;font-size:.76rem;line-height:1.6;color:var(--text);transition:background .4s;}
+.cmsg.cu{flex-direction:row-reverse;}
+.cmsg.cu .cbbl{background:rgba(0,245,160,.07);border-color:rgba(0,245,160,.2);}
+.typing{display:flex;gap:3px;padding:.6rem .85rem;background:var(--surface);border:1px solid var(--border);}
+.td{width:5px;height:5px;background:var(--accent);border-radius:50%;animation:tdot 1.2s ease infinite;}
+.td:nth-child(2){animation-delay:.2s}.td:nth-child(3){animation-delay:.4s}
+@keyframes tdot{0%,60%,100%{transform:translateY(0);opacity:.3;}30%{transform:translateY(-6px);opacity:1;}}
+
+/* ── CONTACT ── */
+#contact{padding:8rem 4rem;background:var(--surface);transition:background .4s;}
+.ct-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:5rem;max-width:1100px;margin:0 auto;}
+.ct-info{display:flex;flex-direction:column;gap:1.3rem;}
+.ct-item{display:flex;align-items:flex-start;gap:1rem;padding:1.2rem;border:1px solid var(--border);background:var(--card);transition:border-color .3s,background .4s;}
+.ct-item:hover{border-color:var(--accent);}
+.ct-ico{font-size:1.3rem;flex-shrink:0;}
+.ct-lbl{font-family:'Share Tech Mono',monospace;font-size:.56rem;color:var(--accent);letter-spacing:3px;margin-bottom:.2rem;}
+.ct-val{font-size:.92rem;color:var(--text);font-weight:600;}
+.ct-form{display:flex;flex-direction:column;gap:1.2rem;}
+.fg{display:flex;flex-direction:column;gap:.4rem;}
+.flbl{font-family:'Share Tech Mono',monospace;font-size:.56rem;color:var(--muted);letter-spacing:2px;text-transform:uppercase;}
+.finp,.ftxt{background:var(--card);border:1px solid var(--border);color:var(--text);padding:.82rem 1rem;font-family:'Rajdhani',sans-serif;font-size:.95rem;outline:none;transition:border-color .3s,background .4s;resize:vertical;}
+.finp:focus,.ftxt:focus{border-color:var(--accent);}
+.ftxt{min-height:115px;}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;}
+.btn-send{background:transparent;border:1px solid var(--accent);color:var(--accent);padding:.85rem 2.1rem;font-family:'Bebas Neue',sans-serif;font-size:1.05rem;letter-spacing:4px;cursor:none;transition:all .3s;align-self:flex-start;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));}
+.btn-send:hover{background:var(--accent);color:var(--bg);}
+
+/* ── FOOTER ── */
+footer{padding:2.5rem 4rem;background:var(--bg);border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.2rem;transition:background .4s;}
+.ft-logo img{height:42px;filter:drop-shadow(0 0 8px rgba(0,245,160,.22));}
+[data-theme="light"] .ft-logo img{filter:drop-shadow(0 0 6px rgba(0,140,80,.18)) brightness(.8);}
+.ft-copy{font-family:'Share Tech Mono',monospace;font-size:.56rem;color:var(--muted);letter-spacing:2px;}
+.ft-links{display:flex;gap:1.8rem;}
+.ft-links a{font-family:'Share Tech Mono',monospace;font-size:.56rem;color:var(--muted);text-decoration:none;letter-spacing:2px;transition:color .3s;}
+.ft-links a:hover{color:var(--accent);}
+
+.fade-in{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease;}
+.fade-in.visible{opacity:1;transform:translateY(0);}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:var(--bg);}::-webkit-scrollbar-thumb{background:var(--accent);}
+</style>
+</head>
+<body>
+<div class="cursor" id="cur"></div>
+<div class="cursor-ring" id="curR"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo"><a href="index.html"><img src="logo.png" alt="Ailhetics"></a></div>
+  <ul>
+    <li><a href="catalogo.html">Catálogo</a></li>
+    <li><a href="#services">Servicios</a></li>
+    <li><a href="#featured">Productos</a></li>
+    <li><a href="#gallery">Galería</a></li>
+    <li><a href="#ai-sec">IA</a></li>
+    <li><a href="#contact">Contacto</a></li>
+    <li>
+      <div class="toggle-wrap">
+        <span class="toggle-lbl" id="tLbl">OSCURO</span>
+        <button class="theme-btn" onclick="toggleTheme()"></button>
+      </div>
+    </li>
+    <li><a href="login.html" class="nav-cta">CHAT IA →</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-scan"></div>
+  <img src="logo.png" alt="" class="hero-logo-bg">
+  <div class="hero-content">
+    <div class="hero-tag">SANTANDER, COLOMBIA — EST. 2024</div>
+    <h1>
+      <span class="l1">EQUÍPATE</span>
+      <span class="l2">SIN LÍMITES</span>
+      <span class="l3">PERFORMANCE REDEFINED</span>
+    </h1>
+    <p class="hero-desc">Equipamiento deportivo de alta performance para Santander y toda Colombia. Tecnología, diseño y asesoría inteligente para atletas que van más allá.</p>
+    <div class="hero-btns">
+      <a href="catalogo.html" class="btn-primary">VER CATÁLOGO ▸</a>
+      <a href="login.html" class="btn-secondary">ASESOR IA →</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div><div class="stat-num">60+</div><div class="stat-lbl">PRODUCTOS</div></div>
+    <div><div class="stat-num">24/7</div><div class="stat-lbl">SOPORTE IA</div></div>
+    <div><div class="stat-num">🇨🇴</div><div class="stat-lbl">ENVÍO NACIONAL</div></div>
+  </div>
+</section>
+
+<!-- ── SERVICES ── -->
+<section id="services">
+  <div class="sec-hdr fade-in" style="padding:0 4rem;">
+    <span class="sec-tag">// 01 — ESPECIALIDAD</span>
+    <h2 class="sec-title">EQUIPAMIENTO <span>GYM</span></h2>
+    <p class="sec-subtitle">Todo lo que necesitas para entrenar en casa o en tu gimnasio. Calidad premium, precios justos, entrega a todo Santander.</p>
+  </div>
+
+  <!-- Feature 1 -->
+  <div class="svc-feature fade-in">
+    <div class="svc-feature-img">
+      <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&q=80" alt="Pesas y barras">
+      <div class="svc-feature-img-ov"></div>
+    </div>
+    <div class="svc-feature-content">
+      <div class="svc-feature-num">// CATEGORÍA 001</div>
+      <div class="svc-feature-name">PESAS &<br><span>BARRAS</span></div>
+      <p class="svc-feature-desc">Barras olímpicas, discos de goma, mancuernas hexagonales y sets completos para todo tipo de entrenamiento de fuerza. Acero de alta resistencia.</p>
+      <ul class="svc-feature-list">
+        <li>Barras olímpicas 20kg — capacidad 300kg</li>
+        <li>Sets de discos en goma y hierro</li>
+        <li>Mancuernas hexagonales 2kg a 50kg</li>
+        <li>Barras curl, EZ y ajustables</li>
+      </ul>
+      <a href="catalogo.html" class="svc-btn">VER PRODUCTOS ▸</a>
+    </div>
+  </div>
+
+  <!-- Sub grid -->
+  <div class="svc-subgrid fade-in">
+    <div class="svc-sub">
+      <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=600&q=80" alt="Racks y jaulas" class="svc-sub-img">
+      <div class="svc-sub-body">
+        <div class="svc-sub-num">// 002</div>
+        <div class="svc-sub-name">RACKS Y JAULAS</div>
+        <p class="svc-sub-desc">Racks de potencia, jaulas multipower y soportes para sentadilla. Ideales para home gym y gimnasios profesionales.</p>
+        <div class="svc-sub-tags"><span class="stag">HOME GYM</span><span class="stag">ACERO 2MM</span><span class="stag">200KG</span></div>
+      </div>
+    </div>
+    <div class="svc-sub">
+      <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=80" alt="Bancos y accesorios" class="svc-sub-img">
+      <div class="svc-sub-body">
+        <div class="svc-sub-num">// 003</div>
+        <div class="svc-sub-name">BANCOS Y ACCESORIOS</div>
+        <p class="svc-sub-desc">Bancos ajustables en 7 posiciones, poleas, TRX, battle ropes y todo para completar tu espacio de entrenamiento.</p>
+        <div class="svc-sub-tags"><span class="stag">7 POSICIONES</span><span class="stag">300KG</span><span class="stag">PREMIUM</span></div>
+      </div>
+    </div>
+    <div class="svc-sub">
+      <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=600&q=80" alt="Cardio y funcional" class="svc-sub-img">
+      <div class="svc-sub-body">
+        <div class="svc-sub-num">// 004</div>
+        <div class="svc-sub-name">CARDIO & FUNCIONAL</div>
+        <p class="svc-sub-desc">Kettlebells, medicine balls, battle ropes, cajas pliométricas y bandas de resistencia para HIIT y funcional.</p>
+        <div class="svc-sub-tags"><span class="stag">KETTLEBELL</span><span class="stag">HIIT</span><span class="stag">FUNCIONAL</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Feature 2 -->
+  <div class="svc-feature fade-in" style="margin-top:1.5px;">
+    <div class="svc-feature-content">
+      <div class="svc-feature-num">// CATEGORÍA 005</div>
+      <div class="svc-feature-name">ROPA &<br><span>NUTRICIÓN</span></div>
+      <p class="svc-feature-desc">Indumentaria técnica de alta performance y suplementación certificada para maximizar resultados dentro y fuera del gimnasio.</p>
+      <ul class="svc-feature-list">
+        <li>Ropa dry-fit, compresión y cortaviento</li>
+        <li>Whey protein, creatina y pre-workout</li>
+        <li>Accesorios: guantes, cinturones, shapers</li>
+        <li>Zapatillas trail, asfalto y CrossFit</li>
+      </ul>
+      <a href="catalogo.html" class="svc-btn">VER CATÁLOGO ▸</a>
+    </div>
+    <div class="svc-feature-img">
+      <img src="https://images.unsplash.com/photo-1593079831268-3381b0db4a77?w=800&q=80" alt="Ropa deportiva y suplementos">
+      <div class="svc-feature-img-ov"></div>
+    </div>
+  </div>
+
+  <!-- CTA Banner -->
+  <div class="svc-cta-banner fade-in">
+    <div>
+      <div class="svc-cta-txt">ENVÍOS A TODO <span>SANTANDER Y COLOMBIA</span></div>
+      <div class="svc-cta-sub">ENTREGA 1-3 DÍAS HÁBILES · PAGO CONTRAENTREGA DISPONIBLE · MERCADOPAGO</div>
+    </div>
+    <a href="catalogo.html" class="btn-primary">IR AL CATÁLOGO ▸</a>
+  </div>
+</section>
+
+<!-- ── FEATURED PRODUCTS ── -->
+<section id="featured">
+  <div class="sec-hdr fade-in">
+    <span class="sec-tag">// 02 — LO MÁS VENDIDO</span>
+    <h2 class="sec-title">PRODUCTOS <span>DESTACADOS</span></h2>
+    <p class="sec-subtitle">Los favoritos de nuestros atletas en Santander. Calidad comprobada, resultados reales.</p>
+  </div>
+  <div class="feat-grid" id="featGrid"></div>
+  <div style="text-align:center;margin-top:3rem;">
+    <a href="catalogo.html" class="btn-primary">VER TODOS LOS PRODUCTOS ▸</a>
+  </div>
+</section>
+
+<!-- ── GALLERY ── -->
+<section id="gallery">
+  <div class="sec-hdr fade-in" style="padding:0 4rem;">
+    <span class="sec-tag">// 03 — GALERÍA</span>
+    <h2 class="sec-title">NUESTRA <span>COLECCIÓN</span></h2>
+  </div>
+  <div class="gal-wrap fade-in">
+    <div class="gal-grid">
+      <div class="gal-item">
+        <img class="gal-img" src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=700&q=80" alt="Gym equipment">
+        <div class="gal-overlay"><span class="gal-lbl">GYM EQUIPMENT</span></div>
+      </div>
+      <div class="gal-item">
+        <img class="gal-img" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80" alt="Running shoes">
+        <div class="gal-overlay"><span class="gal-lbl">FOOTWEAR</span></div>
+      </div>
+      <div class="gal-item">
+        <img class="gal-img" src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=80" alt="Training">
+        <div class="gal-overlay"><span class="gal-lbl">TRAINING</span></div>
+      </div>
+      <div class="gal-item">
+        <img class="gal-img" src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=600&q=80" alt="Power rack">
+        <div class="gal-overlay"><span class="gal-lbl">POWER RACK</span></div>
+      </div>
+      <div class="gal-item">
+        <img class="gal-img" src="https://images.unsplash.com/photo-1618944848141-c2e5c4e9e4f5?w=600&q=80" alt="Supplements">
+        <div class="gal-overlay"><span class="gal-lbl">SUPPLEMENTS</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── AI SECTION ── -->
+<section id="ai-sec">
+  <div class="ai-grid">
+    <div class="ai-txt fade-in">
+      <div class="sec-hdr">
+        <span class="sec-tag">// 04 — TECNOLOGÍA IA</span>
+        <h2 class="sec-title">TU ASESOR <span>INTELIGENTE</span></h2>
+      </div>
+      <p class="ai-desc">Nuestro asistente analiza tu perfil físico, objetivos y hábitos para darte recomendaciones 100% personalizadas de entrenamiento y nutrición.</p>
+      <ul class="ai-feats">
+        <li>Planes de entrenamiento a tu medida</li>
+        <li>Nutrición y macros según tus metas</li>
+        <li>Recomendaciones de productos Ailhetics</li>
+        <li>Seguimiento y ajustes continuos</li>
+        <li>Disponible 24/7 sin esperas</li>
+      </ul>
+      <a href="login.html" class="btn-primary">ACCEDER AL CHAT IA ▸</a>
+    </div>
+    <div class="fade-in">
+      <div class="ai-mock">
+        <div class="mock-hdr">
+          <div class="mdot mr"></div><div class="mdot my"></div><div class="mdot mg"></div>
+          <span class="mock-ttl">AILHETICS AI // ASESOR</span>
+        </div>
+        <div class="mock-body">
+          <div class="cmsg"><div class="cav cav-ai">AI</div><div class="cbbl">¡Hola! Soy tu asesor Ailhetics. ¿Cuáles son tus objetivos fitness? 💪</div></div>
+          <div class="cmsg cu"><div class="cav cav-u">Tú</div><div class="cbbl">Quiero ganar músculo y mejorar mi nutrición.</div></div>
+          <div class="cmsg"><div class="cav cav-ai">AI</div><div class="cbbl">Perfecto. Para hipertrofia necesitamos superávit calórico y fuerza progresiva. ¿Me dices tu peso, altura y nivel actual?</div></div>
+          <div class="cmsg"><div class="cav cav-ai">AI</div><div class="typing"><div class="td"></div><div class="td"></div><div class="td"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="sec-hdr fade-in">
+    <span class="sec-tag">// 05 — CONTACTO</span>
+    <h2 class="sec-title">HABLEMOS DE <span>PERFORMANCE</span></h2>
+  </div>
+  <div class="ct-grid">
+    <div class="ct-info fade-in">
+      <div class="ct-item"><div class="ct-ico">📍</div><div><div class="ct-lbl">UBICACIÓN</div><div class="ct-val">Santander, Colombia</div></div></div>
+      <div class="ct-item"><div class="ct-ico">📧</div><div><div class="ct-lbl">EMAIL</div><div class="ct-val">info@ailhetics.co</div></div></div>
+      <div class="ct-item"><div class="ct-ico">📱</div><div><div class="ct-lbl">WHATSAPP</div><div class="ct-val">+57 300 000 0000</div></div></div>
+      <div class="ct-item"><div class="ct-ico">🚚</div><div><div class="ct-lbl">ENVÍOS</div><div class="ct-val">Todo Santander y Colombia</div></div></div>
+      <div class="ct-item"><div class="ct-ico">⏱️</div><div><div class="ct-lbl">HORARIO</div><div class="ct-val">Lun – Sab: 8am – 7pm</div></div></div>
+    </div>
+    <form class="ct-form fade-in" onsubmit="handleSend(event)">
+      <div class="frow">
+        <div class="fg"><label class="flbl">NOMBRE</label><input type="text" class="finp" placeholder="Tu nombre" required></div>
+        <div class="fg"><label class="flbl">EMAIL</label><input type="email" class="finp" placeholder="tu@email.com" required></div>
+      </div>
+      <div class="fg"><label class="flbl">ASUNTO</label><input type="text" class="finp" placeholder="¿En qué podemos ayudarte?"></div>
+      <div class="fg"><label class="flbl">MENSAJE</label><textarea class="ftxt" placeholder="Cuéntanos tu objetivo deportivo..." required></textarea></div>
+      <button type="submit" class="btn-send">ENVIAR MENSAJE ▸</button>
+    </form>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="ft-logo"><img src="logo.png" alt="Ailhetics"></div>
+  <div class="ft-copy">© 2024 AILHETICS — SANTANDER, COLOMBIA</div>
+  <div class="ft-links">
+    <a href="#">INSTAGRAM</a>
+    <a href="#">FACEBOOK</a>
+    <a href="catalogo.html">CATÁLOGO</a>
+    <a href="login.html">CHAT IA</a>
+  </div>
+</footer>
+
+<script>
+// ── Featured products (8 top picks from catalog) ──
+var FEATURED = [
+  {id:1, cat:'gym', name:'Barra Olímpica Pro 20kg',
+   img:'https://images.unsplash.com/photo-1603287681836-b174ce5074c2?w=480&q=80',
+   desc:'Acero cromado 20kg, 220cm. Capacidad 300kg.',
+   price:489000, badge:'off'},
+  {id:6, cat:'gym', name:'Rack de Potencia Completo',
+   img:'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=480&q=80',
+   desc:'Jaula multipower con jalón y polea baja. Home gym ideal.',
+   price:1250000, badge:'hot'},
+  {id:21, cat:'running', name:'Zapatilla Trail Run X1',
+   img:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=480&q=80',
+   desc:'Suela Vibram 4mm, amortiguación reactiva. Todo terreno.',
+   price:385000, badge:'hot'},
+  {id:29, cat:'suplementos', name:'Whey Protein 2kg Chocolate',
+   img:'https://images.unsplash.com/photo-1618944848141-c2e5c4e9e4f5?w=480&q=80',
+   desc:'27g proteína por porción. Aislada e hidrolizada. Sin azúcar.',
+   price:145000, badge:'hot'},
+  {id:3, cat:'gym', name:'Mancuernas Hex 10kg Par',
+   img:'https://images.unsplash.com/photo-1577221084712-45b0445d2b00?w=480&q=80',
+   desc:'Par de mancuernas hexagonales hierro macizo. Agarre antideslizante.',
+   price:95000, badge:null},
+  {id:32, cat:'suplementos', name:'Creatina Monohidratada 300g',
+   img:'https://images.unsplash.com/photo-1607962837359-5e7e89f86776?w=480&q=80',
+   desc:'Grado farmacéutico 99.9% pureza. 5g por porción, 60 servicios.',
+   price:68000, badge:'new'},
+  {id:41, cat:'accesorios', name:'Guantes Entrenamiento Pro',
+   img:'https://images.unsplash.com/photo-1571731956672-f2b94d7dd0cb?w=480&q=80',
+   desc:'Cuero sintético reforzado, gel 5mm, velcro doble ajustable.',
+   price:55000, badge:'off'},
+  {id:25, cat:'running', name:'GPS Running Watch Pro',
+   img:'https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=480&q=80',
+   desc:'GPS multi-banda, HR, VO2Max. 20h batería. Resistente 5ATM.',
+   price:520000, badge:'new'},
+];
+
+// Render featured products
+function renderFeatured() {
+  var grid = document.getElementById('featGrid');
+  grid.innerHTML = FEATURED.map(function(p) {
+    var badgeHtml = p.badge ? '<span class="feat-badge '+p.badge+'">'+(p.badge==='new'?'NUEVO':p.badge==='hot'?'🔥 TOP':'OFERTA')+'</span>' : '';
+    return '<div class="feat-card">' +
+      badgeHtml +
+      '<div class="feat-img"><img src="'+p.img+'" alt="'+p.name+'" loading="lazy" onerror="this.parentElement.style.background=\'var(--surface)\';this.remove()"></div>' +
+      '<div class="feat-info">' +
+        '<div class="feat-cat">// '+p.cat.toUpperCase()+'</div>' +
+        '<div class="feat-name">'+p.name+'</div>' +
+        '<div class="feat-desc">'+p.desc+'</div>' +
+      '</div>' +
+      '<div class="feat-footer">' +
+        '<div class="feat-price">$ '+p.price.toLocaleString('es-CO')+'</div>' +
+        '<a href="catalogo.html" class="feat-btn">VER ▸</a>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+}
+
+// Cursor
+var cur = document.getElementById('cur'), curR = document.getElementById('curR');
+var mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove', function(e){ mx=e.clientX; my=e.clientY; cur.style.left=(mx-5)+'px'; cur.style.top=(my-5)+'px'; });
+(function a(){ rx+=(mx-rx)*.12; ry+=(my-ry)*.12; curR.style.left=(rx-18)+'px'; curR.style.top=(ry-18)+'px'; requestAnimationFrame(a); })();
+
+// Theme
+function toggleTheme() {
+  var h=document.documentElement, d=h.getAttribute('data-theme')==='dark';
+  h.setAttribute('data-theme', d?'light':'dark');
+  document.getElementById('tLbl').textContent = d?'CLARO':'OSCURO';
+  localStorage.setItem('ail-theme', d?'light':'dark');
+}
+var sv = localStorage.getItem('ail-theme');
+if (sv) { document.documentElement.setAttribute('data-theme', sv); document.getElementById('tLbl').textContent = sv==='light'?'CLARO':'OSCURO'; }
+
+// Scroll animations
+var obs = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry, i) {
+    if (entry.isIntersecting) setTimeout(function(){ entry.target.classList.add('visible'); }, i*100);
+  });
+}, { threshold: 0.07 });
+document.querySelectorAll('.fade-in').forEach(function(el){ obs.observe(el); });
+
+// Contact form
+function handleSend(e) {
+  e.preventDefault();
+  var btn = e.target.querySelector('.btn-send');
+  btn.textContent = 'ENVIADO ✓'; btn.style.background = 'var(--accent)'; btn.style.color = 'var(--bg)';
+  setTimeout(function(){ btn.textContent='ENVIAR MENSAJE ▸'; btn.style.background=''; btn.style.color=''; e.target.reset(); }, 3000);
+}
+
+// Init
+renderFeatured();
+</script>
+</body>
+</html>

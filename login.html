@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AILHETICS — Acceso IA</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@300;400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  [data-theme="dark"]{--bg:#050507;--surface:#0d0d12;--card:#111118;--text:#e8e8f0;--muted:#6b6b80;--border:rgba(0,245,160,.15);--grid:rgba(0,245,160,.022);}
+  [data-theme="light"]{--bg:#eff2ef;--surface:#e2e6e3;--card:#ffffff;--text:#0a0f0a;--muted:#556358;--border:rgba(0,140,80,.18);--grid:rgba(0,140,80,.055);}
+  :root{--accent:#00f5a0;--accent2:#00d4ff;--danger:#ff3c5a;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:none;transition:background .4s,color .4s;position:relative;}
+  .cursor{width:10px;height:10px;background:var(--accent);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;mix-blend-mode:difference;}
+  .cursor-ring{width:36px;height:36px;border:1px solid var(--accent);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;opacity:.5;}
+  body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:50px 50px;pointer-events:none;}
+  .bg-glow{position:fixed;width:650px;height:650px;background:radial-gradient(circle,rgba(0,245,160,.055) 0%,transparent 65%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;animation:gp 4s ease-in-out infinite;}
+  @keyframes gp{0%,100%{opacity:.5;transform:translate(-50%,-50%) scale(1);}50%{opacity:1;transform:translate(-50%,-50%) scale(1.08);}}
+
+  .top-bar{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:1rem 2rem;z-index:10;}
+  .back-link{font-family:'Share Tech Mono',monospace;font-size:.68rem;color:var(--muted);text-decoration:none;letter-spacing:2px;display:flex;align-items:center;gap:.4rem;transition:color .3s;}
+  .back-link:hover{color:var(--accent);}
+  .toggle-wrap{display:flex;align-items:center;gap:.5rem;}
+  .toggle-lbl{font-family:'Share Tech Mono',monospace;font-size:.58rem;color:var(--muted);letter-spacing:1px;}
+  .theme-btn{background:var(--card);border:1px solid var(--border);width:40px;height:22px;border-radius:11px;cursor:none;position:relative;transition:all .3s;}
+  .theme-btn::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--accent);transition:transform .3s;}
+  [data-theme="light"] .theme-btn::after{transform:translateX(18px);}
+
+  .login-wrap{position:relative;z-index:1;width:100%;max-width:420px;padding:1rem;}
+  .login-card{background:var(--card);border:1px solid var(--border);padding:3.2rem 2.8rem;position:relative;box-shadow:0 0 80px rgba(0,245,160,.06),inset 0 1px 0 rgba(0,245,160,.1);animation:su .6s ease forwards;transition:background .4s;}
+  @keyframes su{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+  .login-card::before,.login-card::after{content:'';position:absolute;width:18px;height:18px;border-color:var(--accent);border-style:solid;}
+  .login-card::before{top:-1px;left:-1px;border-width:2px 0 0 2px;}
+  .login-card::after{bottom:-1px;right:-1px;border-width:0 2px 2px 0;}
+
+  .brand{text-align:center;margin-bottom:2.2rem;}
+  .brand-logo{display:block;margin:0 auto 0.6rem;height:70px;width:auto;filter:drop-shadow(0 0 14px rgba(0,245,160,.3));}
+  [data-theme="light"] .brand-logo{filter:drop-shadow(0 0 10px rgba(0,140,80,.2)) brightness(.8);}
+  .brand-sub{font-family:'Share Tech Mono',monospace;font-size:.62rem;color:var(--muted);letter-spacing:3px;}
+
+  .divider{display:flex;align-items:center;gap:.9rem;margin-bottom:2.2rem;}
+  .div-line{flex:1;height:1px;background:var(--border);}
+  .div-txt{font-family:'Share Tech Mono',monospace;font-size:.58rem;color:var(--muted);letter-spacing:2px;}
+
+  .fg{margin-bottom:1.3rem;}
+  .flbl{display:block;font-family:'Share Tech Mono',monospace;font-size:.58rem;color:var(--muted);letter-spacing:3px;text-transform:uppercase;margin-bottom:.5rem;}
+  .iw{position:relative;}
+  .finp{width:100%;background:var(--surface);border:1px solid var(--border);color:var(--text);padding:.85rem 1rem .85rem 2.8rem;font-family:'Rajdhani',sans-serif;font-size:.97rem;font-weight:600;outline:none;transition:all .3s;}
+  .finp:focus{border-color:var(--accent);background:rgba(0,245,160,.03);box-shadow:0 0 18px rgba(0,245,160,.07);}
+  .finp::placeholder{color:var(--muted);font-weight:300;}
+  .iico{position:absolute;left:.9rem;top:50%;transform:translateY(-50%);color:var(--muted);font-size:.85rem;pointer-events:none;transition:color .3s;}
+  .iw:focus-within .iico{color:var(--accent);}
+
+  .ff{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.8rem;}
+  .rlbl{display:flex;align-items:center;gap:.45rem;font-family:'Share Tech Mono',monospace;font-size:.58rem;color:var(--muted);letter-spacing:1px;cursor:none;}
+  .rchk{width:13px;height:13px;background:var(--surface);border:1px solid var(--border);appearance:none;cursor:none;position:relative;flex-shrink:0;}
+  .rchk:checked{background:var(--accent);border-color:var(--accent);}
+  .rchk:checked::after{content:'✓';position:absolute;top:-1px;left:1px;font-size:9px;color:#050507;}
+  .fgt{font-family:'Share Tech Mono',monospace;font-size:.58rem;color:var(--muted);text-decoration:none;letter-spacing:1px;transition:color .3s;}
+  .fgt:hover{color:var(--accent);}
+
+  .btn-login{width:100%;background:var(--accent);color:#050507;border:none;padding:1.05rem;font-family:'Bebas Neue',sans-serif;font-size:1.25rem;letter-spacing:5px;cursor:none;transition:all .3s;position:relative;overflow:hidden;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));margin-bottom:1.4rem;}
+  .btn-login::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);transform:translateX(-100%);transition:transform .5s;}
+  .btn-login:hover{background:var(--accent2);box-shadow:0 0 28px rgba(0,212,255,.28);}
+  .btn-login:hover::before{transform:translateX(100%);}
+
+  .reg{text-align:center;font-family:'Share Tech Mono',monospace;font-size:.62rem;color:var(--muted);letter-spacing:1px;}
+  .reg a{color:var(--accent);text-decoration:none;margin-left:.4rem;transition:opacity .3s;}
+  .reg a:hover{opacity:.7;}
+
+  .err-msg{background:rgba(255,60,90,.1);border:1px solid rgba(255,60,90,.3);color:var(--danger);padding:.7rem 1rem;font-family:'Share Tech Mono',monospace;font-size:.66rem;letter-spacing:1px;margin-bottom:1.3rem;display:none;}
+
+  .status{position:fixed;bottom:1.8rem;left:50%;transform:translateX(-50%);font-family:'Share Tech Mono',monospace;font-size:.58rem;color:var(--muted);letter-spacing:3px;display:flex;align-items:center;gap:.45rem;}
+  .sdot{width:5px;height:5px;background:var(--accent);border-radius:50%;animation:bl 2s ease infinite;}
+  @keyframes bl{0%,100%{opacity:1;}50%{opacity:.2;}}
+</style>
+</head>
+<body>
+<div class="cursor" id="cur"></div>
+<div class="cursor-ring" id="curR"></div>
+<div class="bg-glow"></div>
+
+<div class="top-bar">
+  <a href="index.html" class="back-link">← VOLVER AL INICIO</a>
+  <div style="display:flex;align-items:center;gap:1.5rem;">
+    <a href="catalogo.html" class="back-link">🛒 CATÁLOGO</a>
+    <div class="toggle-wrap">
+      <span class="toggle-lbl" id="tLbl">OSCURO</span>
+      <button class="theme-btn" onclick="toggleTheme()"></button>
+    </div>
+  </div>
+</div>
+
+<div class="login-wrap">
+  <div class="login-card">
+    <div class="brand">
+      <img src="logo.png" alt="Ailhetics" class="brand-logo">
+      <span class="brand-sub">ACCESO AL ASESOR IA</span>
+    </div>
+    <div class="divider"><div class="div-line"></div><span class="div-txt">IDENTIFICACIÓN</span><div class="div-line"></div></div>
+    <div class="err-msg" id="errMsg">⚠ CREDENCIALES INCORRECTAS</div>
+    <div class="fg">
+      <label class="flbl">USUARIO</label>
+      <div class="iw"><span class="iico">◈</span><input type="text" class="finp" id="uname" placeholder="tu@usuario.com" autocomplete="off"></div>
+    </div>
+    <div class="fg">
+      <label class="flbl">CONTRASEÑA</label>
+      <div class="iw"><span class="iico">◉</span><input type="password" class="finp" id="pass" placeholder="••••••••"></div>
+    </div>
+    <div class="ff">
+      <label class="rlbl"><input type="checkbox" class="rchk"> RECORDARME</label>
+      <a href="#" class="fgt">¿OLVIDASTE TU CLAVE?</a>
+    </div>
+    <button class="btn-login" onclick="doLogin()">INGRESAR AL CHAT IA</button>
+    <div class="reg">¿NO TIENES CUENTA? <a href="#">REGÍSTRATE AQUÍ</a></div>
+  </div>
+</div>
+
+<div class="status"><div class="sdot"></div>SISTEMA ACTIVO — AILHETICS AI v1.0</div>
+
+<script>
+  const cur=document.getElementById('cur'),curR=document.getElementById('curR');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx-5+'px';cur.style.top=my-5+'px';});
+  (function a(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;curR.style.left=rx-18+'px';curR.style.top=ry-18+'px';requestAnimationFrame(a);})();
+
+  function toggleTheme(){
+    const h=document.documentElement,d=h.getAttribute('data-theme')==='dark';
+    h.setAttribute('data-theme',d?'light':'dark');
+    document.getElementById('tLbl').textContent=d?'CLARO':'OSCURO';
+    localStorage.setItem('ail-theme',d?'light':'dark');
+  }
+  const sv=localStorage.getItem('ail-theme');
+  if(sv){document.documentElement.setAttribute('data-theme',sv);document.getElementById('tLbl').textContent=sv==='light'?'CLARO':'OSCURO';}
+
+  document.addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
+
+  function doLogin(){
+    const u=document.getElementById('uname').value.trim();
+    const p=document.getElementById('pass').value.trim();
+    const err=document.getElementById('errMsg');
+    const btn=document.querySelector('.btn-login');
+    if(!u||!p){err.style.display='block';err.textContent='⚠ COMPLETA TODOS LOS CAMPOS';return;}
+    err.style.display='none';
+    btn.textContent='VERIFICANDO...';btn.style.background='var(--accent2)';
+    setTimeout(()=>{
+      sessionStorage.setItem('ail-user',JSON.stringify({username:u,time:new Date().toISOString()}));
+      window.location.href='chat.html';
+    },1100);
+  }
+</script>
+</body>
+</html>

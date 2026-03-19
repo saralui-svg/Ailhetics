@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AILHETICS — Catálogo</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@300;400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+[data-theme="dark"]{--bg:#050507;--surface:#0d0d12;--card:#111118;--text:#e8e8f0;--muted:#6b6b80;--border:rgba(0,245,160,.15);--nav-bg:rgba(5,5,7,.92);--shadow:rgba(0,0,0,.5);}
+[data-theme="light"]{--bg:#eff2ef;--surface:#e2e6e3;--card:#fff;--text:#0a0f0a;--muted:#556358;--border:rgba(0,140,80,.18);--nav-bg:rgba(239,242,239,.92);--shadow:rgba(0,0,0,.1);}
+:root{--accent:#00f5a0;--accent2:#00d4ff;--danger:#ff3c5a;--warn:#f5a623;}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;min-height:100vh;cursor:none;transition:background .4s,color .4s;overflow-x:hidden;}
+.cursor{width:10px;height:10px;background:var(--accent);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;mix-blend-mode:difference;}
+.cursor-ring{width:36px;height:36px;border:1px solid var(--accent);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;opacity:.5;}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:.85rem 3rem;backdrop-filter:blur(20px);background:var(--nav-bg);border-bottom:1px solid var(--border);transition:background .4s;}
+.nav-logo a{display:flex;}.nav-logo img{height:50px;filter:drop-shadow(0 0 10px rgba(0,245,160,.3));transition:filter .3s;}
+[data-theme="light"] .nav-logo img{filter:drop-shadow(0 0 7px rgba(0,140,80,.2)) brightness(.8);}
+.nav-right{display:flex;align-items:center;gap:1.2rem;}
+.nav-link{font-family:'Share Tech Mono',monospace;font-size:.68rem;color:var(--muted);text-decoration:none;letter-spacing:2px;transition:color .3s;}
+.nav-link:hover,.nav-link.active{color:var(--accent);}
+.toggle-wrap{display:flex;align-items:center;gap:.4rem;}
+.toggle-lbl{font-family:'Share Tech Mono',monospace;font-size:.55rem;color:var(--muted);letter-spacing:1px;}
+.theme-btn{background:var(--card);border:1px solid var(--border);width:38px;height:20px;border-radius:10px;cursor:none;position:relative;}
+.theme-btn::after{content:'';position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--accent);transition:transform .3s;}
+[data-theme="light"] .theme-btn::after{transform:translateX(16px);}
+.cart-btn{position:relative;background:transparent;border:1px solid var(--border);color:var(--text);padding:.4rem 1rem;font-family:'Share Tech Mono',monospace;font-size:.68rem;letter-spacing:2px;cursor:none;transition:all .3s;display:flex;align-items:center;gap:.45rem;}
+.cart-btn:hover{border-color:var(--accent);color:var(--accent);}
+.cart-badge{background:var(--accent);color:#050507;border-radius:50%;width:17px;height:17px;display:flex;align-items:center;justify-content:center;font-size:.58rem;font-weight:700;position:absolute;top:-7px;right:-7px;transition:transform .3s;}
+.cart-badge.bump{transform:scale(1.5);}
+
+/* ── BANNER ── */
+.cat-hero{padding:6.5rem 3rem 2.5rem;border-bottom:1px solid var(--border);background:linear-gradient(180deg,var(--bg),var(--surface));}
+.cat-hero-inner{max-width:1400px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1.2rem;}
+.cat-tag{font-family:'Share Tech Mono',monospace;font-size:.64rem;color:var(--accent);letter-spacing:4px;margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem;}
+.cat-tag::before{content:'';width:20px;height:1px;background:var(--accent);}
+.cat-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.2rem,5vw,4rem);letter-spacing:3px;line-height:.95;}
+.cat-title span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.cat-count{font-family:'Share Tech Mono',monospace;font-size:.64rem;color:var(--muted);letter-spacing:2px;}
+
+/* ── FILTER BAR ── */
+.filter-bar{position:sticky;top:68px;z-index:100;background:var(--surface);border-bottom:1px solid var(--border);padding:.75rem 3rem;transition:background .4s;}
+.filter-inner{max-width:1400px;margin:0 auto;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;}
+.filter-lbl{font-family:'Share Tech Mono',monospace;font-size:.56rem;color:var(--muted);letter-spacing:2px;flex-shrink:0;}
+.fbtn{background:var(--card);border:1px solid var(--border);color:var(--muted);padding:.32rem .85rem;font-family:'Share Tech Mono',monospace;font-size:.58rem;letter-spacing:1px;cursor:none;transition:all .3s;white-space:nowrap;}
+.fbtn:hover,.fbtn.active{border-color:var(--accent);color:var(--accent);background:rgba(0,245,160,.06);}
+.search-wrap{position:relative;margin-left:auto;}
+.search-inp{background:var(--card);border:1px solid var(--border);color:var(--text);padding:.32rem .75rem .32rem 1.9rem;font-family:'Share Tech Mono',monospace;font-size:.56rem;letter-spacing:1px;outline:none;width:140px;transition:all .3s;}
+.search-inp:focus{border-color:var(--accent);width:180px;}
+.search-inp::placeholder{color:var(--muted);}
+.search-ico{position:absolute;left:.55rem;top:50%;transform:translateY(-50%);font-size:.6rem;color:var(--muted);pointer-events:none;}
+.sort-sel{background:var(--card);border:1px solid var(--border);color:var(--muted);padding:.32rem .75rem;font-family:'Share Tech Mono',monospace;font-size:.56rem;outline:none;cursor:none;}
+.sort-sel option{background:var(--card);}
+
+/* ── GRID ── */
+.catalog-wrap{max-width:1400px;margin:0 auto;padding:2rem 3rem 5rem;}
+.prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:1.5px;background:var(--border);}
+
+/* ── PRODUCT CARD ── */
+.prod-card{background:var(--card);position:relative;overflow:hidden;transition:all .32s;display:flex;flex-direction:column;cursor:none;}
+.prod-card:hover{background:#16161f;transform:translateY(-3px);box-shadow:0 12px 35px var(--shadow);}
+[data-theme="light"] .prod-card:hover{background:#f0f4f0;}
+.prod-card::before{content:'';position:absolute;top:0;left:0;width:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .4s;z-index:2;}
+.prod-card:hover::before{width:100%;}
+.prod-badge{position:absolute;top:.8rem;left:.8rem;z-index:3;font-family:'Share Tech Mono',monospace;font-size:.52rem;letter-spacing:2px;padding:.24rem .54rem;}
+.badge-new{background:var(--accent);color:#050507;}
+.badge-hot{background:var(--danger);color:#fff;}
+.badge-off{background:var(--warn);color:#050507;}
+
+/* ── PRODUCT IMAGE ── */
+.prod-img{width:100%;height:195px;position:relative;overflow:hidden;flex-shrink:0;background:var(--surface);}
+.prod-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .55s,filter .4s;filter:brightness(.78);}
+[data-theme="light"] .prod-img img{filter:brightness(.88);}
+.prod-card:hover .prod-img img{transform:scale(1.07);filter:brightness(.95);}
+.prod-img-ov{position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.38));opacity:0;transition:opacity .35s;}
+.prod-card:hover .prod-img-ov{opacity:1;}
+.quick-view{position:absolute;bottom:.7rem;left:50%;transform:translateX(-50%) translateY(8px);background:rgba(5,5,7,.9);border:1px solid var(--accent);color:var(--accent);padding:.28rem .95rem;font-family:'Share Tech Mono',monospace;font-size:.55rem;letter-spacing:2px;opacity:0;transition:all .3s;white-space:nowrap;cursor:none;}
+.prod-card:hover .quick-view{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* ── PRODUCT INFO ── */
+.prod-info{padding:1.05rem;display:flex;flex-direction:column;gap:.38rem;flex:1;}
+.prod-cat{font-family:'Share Tech Mono',monospace;font-size:.5rem;color:var(--accent);letter-spacing:3px;opacity:.7;}
+.prod-name{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:2px;color:var(--text);line-height:1.1;}
+.prod-desc{font-size:.79rem;color:var(--muted);line-height:1.62;font-weight:300;flex:1;}
+.prod-tags{display:flex;gap:.32rem;flex-wrap:wrap;margin-top:.28rem;}
+.ptag{background:rgba(0,245,160,.07);border:1px solid rgba(0,245,160,.13);color:var(--accent);padding:.14rem .48rem;font-family:'Share Tech Mono',monospace;font-size:.49rem;letter-spacing:1px;}
+[data-theme="light"] .ptag{background:rgba(0,140,80,.07);}
+.prod-footer{padding:.85rem 1.05rem;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:var(--surface);transition:background .4s;}
+.price-wrap{display:flex;flex-direction:column;}
+.price-old{font-family:'Share Tech Mono',monospace;font-size:.56rem;color:var(--muted);text-decoration:line-through;letter-spacing:1px;}
+.price{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--accent);letter-spacing:1px;line-height:1;}
+.btn-cart{background:var(--accent);color:#050507;border:none;padding:.48rem .95rem;font-family:'Bebas Neue',sans-serif;font-size:.85rem;letter-spacing:3px;cursor:none;transition:all .3s;white-space:nowrap;clip-path:polygon(0 0,calc(100% - 6px) 0,100% 6px,100% 100%,6px 100%,0 calc(100% - 6px));}
+.btn-cart:hover{background:var(--accent2);}
+.btn-cart.added{background:var(--surface);border:1px solid var(--accent);color:var(--accent);clip-path:none;padding:.46rem .95rem;}
+.empty{text-align:center;padding:5rem 2rem;grid-column:1/-1;}
+.empty-ico{font-size:3rem;margin-bottom:1rem;display:block;}
+.empty-txt{font-family:'Share Tech Mono',monospace;font-size:.66rem;color:var(--muted);letter-spacing:2px;}
+
+/* ── CART PANEL ── */
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:400;opacity:0;pointer-events:none;transition:opacity .3s;}
+.cart-overlay.open{opacity:1;pointer-events:all;}
+.cart-panel{position:fixed;top:0;right:0;height:100vh;width:min(400px,100vw);background:var(--surface);border-left:1px solid var(--border);z-index:401;transform:translateX(100%);transition:transform .35s ease;display:flex;flex-direction:column;}
+.cart-panel.open{transform:translateX(0);}
+.cart-hdr{padding:1.3rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-shrink:0;}
+.cart-title{font-family:'Bebas Neue',sans-serif;font-size:1.45rem;letter-spacing:4px;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.cart-close{background:transparent;border:1px solid var(--border);color:var(--muted);width:28px;height:28px;cursor:none;display:flex;align-items:center;justify-content:center;transition:all .3s;}
+.cart-close:hover{border-color:var(--danger);color:var(--danger);}
+.cart-items{flex:1;overflow-y:auto;padding:1rem;}
+.cart-items::-webkit-scrollbar{width:3px;}.cart-items::-webkit-scrollbar-thumb{background:var(--border);}
+.cart-empty{text-align:center;padding:3rem 1rem;}
+.cart-empty-ico{font-size:2.5rem;margin-bottom:.7rem;display:block;}
+.cart-empty-txt{font-family:'Share Tech Mono',monospace;font-size:.6rem;color:var(--muted);letter-spacing:2px;}
+.citem{display:flex;gap:.85rem;align-items:center;padding:.85rem;background:var(--card);border:1px solid var(--border);margin-bottom:.6rem;}
+.citem-img{width:48px;height:48px;object-fit:cover;flex-shrink:0;background:var(--surface);}
+.citem-info{flex:1;min-width:0;}
+.citem-name{font-family:'Bebas Neue',sans-serif;font-size:.95rem;letter-spacing:2px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.citem-price{font-family:'Share Tech Mono',monospace;font-size:.63rem;color:var(--accent);letter-spacing:1px;}
+.citem-ctrl{display:flex;align-items:center;gap:.4rem;margin-top:.28rem;}
+.qty-btn{background:var(--surface);border:1px solid var(--border);color:var(--text);width:21px;height:21px;cursor:none;font-size:.8rem;display:flex;align-items:center;justify-content:center;transition:all .3s;}
+.qty-btn:hover{border-color:var(--accent);color:var(--accent);}
+.qty-num{font-family:'Share Tech Mono',monospace;font-size:.63rem;min-width:16px;text-align:center;}
+.citem-del{background:transparent;border:none;color:var(--muted);cursor:none;font-size:.78rem;margin-left:auto;transition:color .3s;}
+.citem-del:hover{color:var(--danger);}
+.cart-footer{padding:1rem;border-top:1px solid var(--border);flex-shrink:0;}
+.cart-summary{display:flex;flex-direction:column;gap:.42rem;margin-bottom:1rem;}
+.sum-row{display:flex;justify-content:space-between;}
+.sum-lbl{font-family:'Share Tech Mono',monospace;font-size:.58rem;color:var(--muted);letter-spacing:1px;}
+.sum-val{font-family:'Share Tech Mono',monospace;font-size:.64rem;color:var(--text);}
+.sum-div{height:1px;background:var(--border);margin:.3rem 0;}
+.sum-total .sum-val{font-family:'Bebas Neue',sans-serif;font-size:1.45rem;color:var(--accent);}
+.btn-checkout{width:100%;background:var(--accent);color:#050507;border:none;padding:.9rem;font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:4px;cursor:none;transition:all .3s;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));}
+.btn-checkout:hover{background:var(--accent2);}
+.btn-checkout:disabled{opacity:.4;}
+.btn-clr{width:100%;background:transparent;border:1px solid var(--border);color:var(--muted);padding:.52rem;font-family:'Share Tech Mono',monospace;font-size:.56rem;letter-spacing:2px;cursor:none;transition:all .3s;margin-top:.55rem;}
+.btn-clr:hover{border-color:var(--danger);color:var(--danger);}
+
+/* ── PRODUCT MODAL ── */
+.modal-ov{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:500;opacity:0;pointer-events:none;transition:opacity .3s;display:flex;align-items:center;justify-content:center;padding:1rem;}
+.modal-ov.open{opacity:1;pointer-events:all;}
+.modal-box{background:var(--card);border:1px solid var(--border);max-width:540px;width:100%;max-height:90vh;overflow-y:auto;position:relative;animation:mop .3s ease;}
+@keyframes mop{from{transform:scale(.95);opacity:0;}to{transform:scale(1);opacity:1;}}
+.modal-box::before,.modal-box::after{content:'';position:absolute;width:14px;height:14px;border-color:var(--accent);border-style:solid;}
+.modal-box::before{top:-1px;left:-1px;border-width:2px 0 0 2px;}
+.modal-box::after{bottom:-1px;right:-1px;border-width:0 2px 2px 0;}
+.modal-img{width:100%;height:210px;object-fit:cover;display:block;border-bottom:1px solid var(--border);}
+.modal-body{padding:1.7rem;}
+.modal-cat{font-family:'Share Tech Mono',monospace;font-size:.56rem;color:var(--accent);letter-spacing:3px;margin-bottom:.4rem;}
+.modal-name{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;letter-spacing:3px;color:var(--text);margin-bottom:.6rem;line-height:1;}
+.modal-desc{color:var(--muted);font-size:.9rem;line-height:1.8;font-weight:300;margin-bottom:1rem;}
+.modal-specs{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:1rem;}
+.spec-item{background:var(--surface);border:1px solid var(--border);padding:.55rem .8rem;}
+.spec-lbl{font-family:'Share Tech Mono',monospace;font-size:.5rem;color:var(--muted);letter-spacing:2px;margin-bottom:.14rem;}
+.spec-val{font-size:.86rem;color:var(--text);font-weight:600;}
+.modal-foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+.modal-price{font-family:'Bebas Neue',sans-serif;font-size:1.85rem;color:var(--accent);}
+.modal-close{position:absolute;top:.8rem;right:.8rem;background:var(--surface);border:1px solid var(--border);color:var(--muted);width:27px;height:27px;cursor:none;display:flex;align-items:center;justify-content:center;transition:all .3s;}
+.modal-close:hover{border-color:var(--danger);color:var(--danger);}
+
+/* ── CHECKOUT MODAL ── */
+.co-ov{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:600;opacity:0;pointer-events:none;transition:opacity .3s;display:flex;align-items:center;justify-content:center;padding:1rem;}
+.co-ov.open{opacity:1;pointer-events:all;}
+.co-box{background:var(--card);border:1px solid var(--border);max-width:600px;width:100%;max-height:92vh;overflow-y:auto;position:relative;}
+.co-box::before,.co-box::after{content:'';position:absolute;width:14px;height:14px;border-color:var(--accent);border-style:solid;}
+.co-box::before{top:-1px;left:-1px;border-width:2px 0 0 2px;}
+.co-box::after{bottom:-1px;right:-1px;border-width:0 2px 2px 0;}
+.co-hdr{padding:1.3rem 1.7rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+.co-title{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:4px;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.co-close{background:transparent;border:1px solid var(--border);color:var(--muted);width:27px;height:27px;cursor:none;display:flex;align-items:center;justify-content:center;transition:all .3s;}
+.co-close:hover{border-color:var(--danger);color:var(--danger);}
+.co-body{padding:1.5rem 1.7rem;display:flex;flex-direction:column;gap:1.3rem;}
+.co-slbl{font-family:'Share Tech Mono',monospace;font-size:.58rem;color:var(--accent);letter-spacing:3px;margin-bottom:.65rem;display:flex;align-items:center;gap:.4rem;}
+.co-slbl::before{content:'';width:16px;height:1px;background:var(--accent);}
+.co-items-box{background:var(--surface);border:1px solid var(--border);padding:.85rem;}
+.co-item{display:flex;justify-content:space-between;font-family:'Share Tech Mono',monospace;font-size:.6rem;color:var(--text);letter-spacing:1px;padding:.26rem 0;border-bottom:1px solid var(--border);}
+.co-item:last-child{border:none;}
+.co-totals{display:flex;flex-direction:column;gap:.42rem;}
+.co-row{display:flex;justify-content:space-between;}
+.co-lbl{font-family:'Share Tech Mono',monospace;font-size:.58rem;color:var(--muted);letter-spacing:1px;}
+.co-val{font-family:'Share Tech Mono',monospace;font-size:.64rem;color:var(--text);}
+.co-divl{height:1px;background:var(--border);}
+.co-total-row{display:flex;justify-content:space-between;align-items:center;}
+.co-total-lbl{font-family:'Bebas Neue',sans-serif;font-size:1.05rem;letter-spacing:3px;}
+.co-total-val{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--accent);}
+.co-form{display:flex;flex-direction:column;gap:.85rem;}
+.co-frow{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;}
+.co-fg{display:flex;flex-direction:column;gap:.3rem;}
+.co-flbl{font-family:'Share Tech Mono',monospace;font-size:.52rem;color:var(--muted);letter-spacing:2px;}
+.co-inp{background:var(--surface);border:1px solid var(--border);color:var(--text);padding:.7rem .85rem;font-family:'Rajdhani',sans-serif;font-size:.93rem;outline:none;transition:border-color .3s;width:100%;}
+.co-inp:focus{border-color:var(--accent);}
+.co-inp::placeholder{color:var(--muted);}
+.co-inp option{background:var(--card);}
+.mp-box{background:rgba(0,158,227,.07);border:1px solid rgba(0,158,227,.22);padding:.95rem 1.1rem;display:flex;align-items:center;gap:.85rem;}
+.mp-logo{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:#009ee3;letter-spacing:2px;flex-shrink:0;}
+.mp-txt{flex:1;}
+.mp-title{font-family:'Bebas Neue',sans-serif;font-size:.95rem;letter-spacing:2px;color:#009ee3;margin-bottom:.15rem;}
+.mp-sub{font-family:'Share Tech Mono',monospace;font-size:.54rem;color:var(--muted);letter-spacing:1px;line-height:1.6;}
+.mp-cards{display:flex;gap:.3rem;flex-wrap:wrap;margin-top:.45rem;}
+.mp-c{background:var(--surface);border:1px solid var(--border);padding:.15rem .42rem;font-family:'Share Tech Mono',monospace;font-size:.48rem;color:var(--muted);letter-spacing:1px;}
+#paybtn{background:var(--accent);color:#050507;border:none;padding:.95rem;font-family:'Bebas Neue',sans-serif;font-size:1.15rem;letter-spacing:5px;cursor:none;transition:all .3s;width:100%;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));}
+#paybtn:hover{background:var(--accent2);}
+#paybtn:disabled{opacity:.45;}
+.co-secure{text-align:center;font-family:'Share Tech Mono',monospace;font-size:.54rem;color:var(--muted);letter-spacing:1px;margin-top:.4rem;}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(20px);background:var(--accent);color:#050507;padding:.62rem 1.5rem;font-family:'Bebas Neue',sans-serif;font-size:.92rem;letter-spacing:3px;z-index:700;opacity:0;transition:all .35s;white-space:nowrap;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:var(--bg);}::-webkit-scrollbar-thumb{background:var(--accent);}
+</style>
+</head>
+<body>
+<div class="cursor" id="cur"></div>
+<div class="cursor-ring" id="curR"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo"><a href="index.html"><img src="logo.png" alt="Ailhetics"></a></div>
+  <div class="nav-right">
+    <a href="index.html" class="nav-link">INICIO</a>
+    <a href="catalogo.html" class="nav-link active">CATÁLOGO</a>
+    <a href="login.html" class="nav-link">CHAT IA</a>
+    <div class="toggle-wrap">
+      <span class="toggle-lbl" id="tLbl">OSCURO</span>
+      <button class="theme-btn" onclick="toggleTheme()"></button>
+    </div>
+    <button class="cart-btn" onclick="openCart()">
+      🛒 CARRITO <span class="cart-badge" id="cartBadge">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- BANNER -->
+<div class="cat-hero">
+  <div class="cat-hero-inner">
+    <div>
+      <div class="cat-tag">// AILHETICS — SANTANDER, COLOMBIA</div>
+      <div class="cat-title">CATÁLOGO<br><span>DE PRODUCTOS</span></div>
+    </div>
+    <div class="cat-count" id="catCount">60 PRODUCTOS</div>
+  </div>
+</div>
+
+<!-- FILTERS -->
+<div class="filter-bar">
+  <div class="filter-inner">
+    <span class="filter-lbl">FILTRAR:</span>
+    <button class="fbtn active" onclick="filterCat('all',this)">TODOS</button>
+    <button class="fbtn" onclick="filterCat('gym',this)">🏋️ GYM</button>
+    <button class="fbtn" onclick="filterCat('ropa',this)">👕 ROPA</button>
+    <button class="fbtn" onclick="filterCat('running',this)">🏃 RUNNING</button>
+    <button class="fbtn" onclick="filterCat('suplementos',this)">💊 SUPLEMENTOS</button>
+    <button class="fbtn" onclick="filterCat('accesorios',this)">🎽 ACCESORIOS</button>
+    <div class="search-wrap">
+      <span class="search-ico">🔍</span>
+      <input class="search-inp" id="srch" placeholder="BUSCAR..." oninput="doSearch(this.value)">
+    </div>
+    <select class="sort-sel" onchange="doSort(this.value)">
+      <option value="">ORDENAR</option>
+      <option value="pa">PRECIO ↑</option>
+      <option value="pd">PRECIO ↓</option>
+      <option value="na">NOMBRE A-Z</option>
+    </select>
+  </div>
+</div>
+
+<!-- GRID -->
+<div class="catalog-wrap">
+  <div class="prod-grid" id="grid"></div>
+</div>
+
+<!-- CART -->
+<div class="cart-overlay" id="cartOv" onclick="closeCart()"></div>
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-hdr">
+    <div class="cart-title">TU CARRITO</div>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="cart-summary" id="cartSum"></div>
+    <button class="btn-checkout" id="btnCO" onclick="doCheckout()" disabled>PAGAR ▸</button>
+    <button class="btn-clr" onclick="clearCart()">VACIAR CARRITO</button>
+  </div>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-ov" id="modalOv" onclick="closeModalOv(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="co-ov" id="coOv">
+  <div class="co-box">
+    <div class="co-hdr">
+      <div class="co-title">FINALIZAR PEDIDO</div>
+      <button class="co-close" onclick="closeCheckout()">✕</button>
+    </div>
+    <div class="co-body">
+      <div>
+        <div class="co-slbl">RESUMEN</div>
+        <div class="co-items-box" id="coItems"></div>
+        <div class="co-totals" style="margin-top:.65rem">
+          <div class="co-row"><span class="co-lbl">SUBTOTAL</span><span class="co-val" id="coSub"></span></div>
+          <div class="co-row"><span class="co-lbl">ENVÍO SANTANDER</span><span class="co-val" id="coShip"></span></div>
+          <div class="co-divl"></div>
+          <div class="co-total-row"><span class="co-total-lbl">TOTAL</span><span class="co-total-val" id="coTot"></span></div>
+          <span id="coGrand" data-v="0" style="display:none"></span>
+        </div>
+      </div>
+      <form id="coForm" onsubmit="submitOrder(event)">
+        <div class="co-slbl">DATOS DE ENTREGA</div>
+        <div class="co-form">
+          <div class="co-frow">
+            <div class="co-fg"><label class="co-flbl">NOMBRE COMPLETO</label><input class="co-inp" id="coName" placeholder="Tu nombre" required></div>
+            <div class="co-fg"><label class="co-flbl">EMAIL</label><input type="email" class="co-inp" id="coEmail" placeholder="tu@email.com" required></div>
+          </div>
+          <div class="co-frow">
+            <div class="co-fg"><label class="co-flbl">TELÉFONO / WHATSAPP</label><input type="tel" class="co-inp" id="coPhone" placeholder="+57 300 000 0000" required></div>
+            <div class="co-fg"><label class="co-flbl">CIUDAD</label>
+              <select class="co-inp" id="coCity" required>
+                <option value="">Selecciona</option>
+                <option>Bucaramanga</option><option>Floridablanca</option><option>Girón</option>
+                <option>Piedecuesta</option><option>Barrancabermeja</option><option>Socorro</option>
+                <option>San Gil</option><option>Bogotá</option><option>Medellín</option>
+                <option>Cali</option><option>Barranquilla</option><option>Otra ciudad</option>
+              </select>
+            </div>
+          </div>
+          <div class="co-fg"><label class="co-flbl">DIRECCIÓN</label><input class="co-inp" id="coAddr" placeholder="Calle, Carrera, Barrio, Apto..." required></div>
+          <div class="mp-box">
+            <div class="mp-logo">MP</div>
+            <div class="mp-txt">
+              <div class="mp-title">PAGO SEGURO — MERCADOPAGO</div>
+              <div class="mp-sub">Tarjeta crédito · Débito · PSE · Nequi · Daviplata · Efecty</div>
+              <div class="mp-cards">
+                <span class="mp-c">VISA</span><span class="mp-c">MASTERCARD</span><span class="mp-c">PSE</span><span class="mp-c">NEQUI</span><span class="mp-c">EFECTY</span><span class="mp-c">DAVIPLATA</span>
+              </div>
+            </div>
+          </div>
+          <button type="submit" id="paybtn">💳 PAGAR CON MERCADOPAGO</button>
+          <div class="co-secure">🔒 PAGO 100% SEGURO · CIFRADO SSL · PROTEGIDO POR MERCADOPAGO</div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════════
+// PRODUCTOS — 60 con imagen específica por artículo
+// ═══════════════════════════════════════════════
+var P = [
+  // ── GYM ──────────────────────────────────────
+  {id:1, cat:'gym', name:'Barra Olímpica Pro 20kg',
+   img:'https://images.unsplash.com/photo-1603287681836-b174ce5074c2?w=480&q=80',
+   desc:'Barra de acero cromado 20kg, 220cm. Capacidad 300kg. Incluye collarines de seguridad.',
+   price:489000, old:580000, badge:'off', tags:['20KG','300KG','CROMADA']},
+
+  {id:2, cat:'gym', name:'Set Discos Olímpicos 50kg',
+   img:'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=480&q=80',
+   desc:'Set completo de discos de goma olímpicos. 2×10+2×10+2×5+2×2.5kg. Protegen el piso.',
+   price:320000, old:null, badge:'new', tags:['GOMA','50KG','SET']},
+
+  {id:3, cat:'gym', name:'Mancuernas Hex 10kg Par',
+   img:'https://images.unsplash.com/photo-1577221084712-45b0445d2b00?w=480&q=80',
+   desc:'Par de mancuernas hexagonales de hierro macizo 10kg. Agarre antideslizante. Base plana.',
+   price:95000, old:null, badge:null, tags:['HIERRO','10KG','PAR']},
+
+  {id:4, cat:'gym', name:'Mancuernas Hex 20kg Par',
+   img:'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=480&q=80',
+   desc:'Par de mancuernas hexagonales 20kg. Diseño ergonómico profesional para entrenamientos intensos.',
+   price:185000, old:null, badge:null, tags:['HIERRO','20KG','PAR']},
+
+  {id:5, cat:'gym', name:'Mancuernas Ajustables 32kg',
+   img:'https://images.unsplash.com/photo-1593079831268-3381b0db4a77?w=480&q=80',
+   desc:'Set de mancuernas ajustables de 2 a 32kg. Cambia el peso en segundos con selector de disco.',
+   price:420000, old:500000, badge:'off', tags:['AJUSTABLE','2-32KG','SELECTOR']},
+
+  {id:6, cat:'gym', name:'Rack de Potencia Completo',
+   img:'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=480&q=80',
+   desc:'Jaula multipower con jalón, polea baja y soportes para sentadilla. Perfecto para home gym.',
+   price:1250000, old:1500000, badge:'hot', tags:['HOME GYM','JALÓN','POLEA']},
+
+  {id:7, cat:'gym', name:'Banco Ajustable 7 Posiciones',
+   img:'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=480&q=80',
+   desc:'Banco plano/inclinado/declinado. 7 posiciones, tapizado PU premium. Soporta 300kg.',
+   price:280000, old:320000, badge:'off', tags:['7 POS','300KG','PREMIUM']},
+
+  {id:8, cat:'gym', name:'Kettlebell Hierro 16kg',
+   img:'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=480&q=80',
+   desc:'Kettlebell de hierro fundido 16kg. Mango pulido antideslizante. Para funcional, HIIT y CrossFit.',
+   price:78000, old:null, badge:null, tags:['HIERRO','16KG','FUNCIONAL']},
+
+  {id:9, cat:'gym', name:'Kettlebell Hierro 32kg',
+   img:'https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?w=480&q=80',
+   desc:'Kettlebell competición 32kg para atletas avanzados. Balance profesional certificado.',
+   price:145000, old:null, badge:'hot', tags:['32KG','CROSSFIT','PRO']},
+
+  {id:10, cat:'gym', name:'TRX Suspension Pro',
+   img:'https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=480&q=80',
+   desc:'Sistema de entrenamiento en suspensión profesional. Más de 300 ejercicios posibles. 160kg.',
+   price:145000, old:null, badge:'new', tags:['SUSPENSIÓN','300 EJERC.','160KG']},
+
+  {id:11, cat:'gym', name:'Battle Rope 9m 38mm',
+   img:'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=480&q=80',
+   desc:'Battle rope polipropileno 9m, diámetro 38mm. Ideal para HIIT y entrenamiento funcional.',
+   price:98000, old:null, badge:null, tags:['9M','38MM','HIIT']},
+
+  {id:12, cat:'gym', name:'Caja Pliométrica 3en1',
+   img:'https://images.unsplash.com/photo-1576678927484-cc907957088c?w=480&q=80',
+   desc:'Caja pliométrica madera 76×61×51cm. 3 alturas en 1 sola caja. Soporta 200kg.',
+   price:165000, old:190000, badge:'off', tags:['3EN1','PLYO','200KG']},
+
+  // ── ROPA ─────────────────────────────────────
+  {id:13, cat:'ropa', name:'Camiseta Dry-Fit Pro',
+   img:'https://images.unsplash.com/photo-1562183241-840b8af0721e?w=480&q=80',
+   desc:'Tecnología de secado rápido 160g/m². Control de humedad UPF 30. Tallas S a XXL.',
+   price:65000, old:null, badge:'new', tags:['DRY-FIT','UPF30','S-XXL']},
+
+  {id:14, cat:'ropa', name:'Licra Compresión Mujer',
+   img:'https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=480&q=80',
+   desc:'Licra compresión graduada 4 vías. Mejora circulación, reduce fatiga. Costuras planas.',
+   price:95000, old:120000, badge:'off', tags:['COMPRESIÓN','4 VÍAS','PLANAS']},
+
+  {id:15, cat:'ropa', name:'Licra Compresión Hombre',
+   img:'https://images.unsplash.com/photo-1516478177764-9fe5bd7e9717?w=480&q=80',
+   desc:'Licra de compresión hombre, tejido 4 vías, costuras planas. Disponible en S, M, L y XL.',
+   price:88000, old:null, badge:null, tags:['COMPRESIÓN','HOMBRE','S-XL']},
+
+  {id:16, cat:'ropa', name:'Short Entrenamiento',
+   img:'https://images.unsplash.com/photo-1539185441755-769473a23570?w=480&q=80',
+   desc:'Short técnico con bolsillo lateral con cierre, malla interna y tecnología anti-olor.',
+   price:72000, old:85000, badge:'off', tags:['ANTI-OLOR','BOLSILLO','TÉCNICO']},
+
+  {id:17, cat:'ropa', name:'Top Deportivo Mujer Alto Impacto',
+   img:'https://images.unsplash.com/photo-1503342394128-c104d54dba01?w=480&q=80',
+   desc:'Top de alto impacto con forro interno, tirantes ajustables y tecnología de compresión.',
+   price:68000, old:null, badge:'new', tags:['ALTO IMPACTO','FORRO','AJUSTABLE']},
+
+  {id:18, cat:'ropa', name:'Chaqueta Cortaviento',
+   img:'https://images.unsplash.com/photo-1556906781-9a412961a1a5?w=480&q=80',
+   desc:'Chaqueta ligera cortaviento resistente al agua. Empacable en su propio bolsillo. 180g.',
+   price:135000, old:null, badge:'new', tags:['CORTAVIENTO','EMPACABLE','WR']},
+
+  {id:19, cat:'ropa', name:'Gorra Performance UPF 50',
+   img:'https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=480&q=80',
+   desc:'Gorra deportiva UPF 50+. Panel trasero ajustable, visera curva y banda absorbente de sudor.',
+   price:42000, old:null, badge:null, tags:['UPF50','AJUSTABLE','BORDADO']},
+
+  {id:20, cat:'ropa', name:'Calentador Completo Set',
+   img:'https://images.unsplash.com/photo-1598289431512-b97b0917affc?w=480&q=80',
+   desc:'Set calentador superior e inferior fleece. Perfecto para calentamiento y días de frío.',
+   price:145000, old:175000, badge:'off', tags:['SET','FLEECE','CALENTADOR']},
+
+  // ── RUNNING ──────────────────────────────────
+  {id:21, cat:'running', name:'Zapatilla Trail Run X1',
+   img:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=480&q=80',
+   desc:'Suela Vibram 4mm, amortiguación reactiva, upper malla respirable. Grip extremo todo terreno.',
+   price:385000, old:450000, badge:'hot', tags:['VIBRAM','TRAIL','GRIP']},
+
+  {id:22, cat:'running', name:'Zapatilla Running Speed',
+   img:'https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=480&q=80',
+   desc:'Zapatilla asfalto con amortiguación EVA y suela de goma. Ultraliviana, ideal para competencia.',
+   price:298000, old:null, badge:'new', tags:['ASFALTO','EVA','LIGERA']},
+
+  {id:23, cat:'running', name:'Zapatilla CrossFit Trainer',
+   img:'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=480&q=80',
+   desc:'Zapatilla multifuncional para CrossFit, levantamiento y cardio. Suela plana con grip lateral.',
+   price:345000, old:null, badge:null, tags:['CROSSFIT','MULTIFUN.','GRIP']},
+
+  {id:24, cat:'running', name:'Zapatilla Minimalista',
+   img:'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=480&q=80',
+   desc:'Zapatilla minimalista de 4mm de drop. Refuerza pisada natural. Suela fina y flexible.',
+   price:265000, old:null, badge:null, tags:['MINIMALISTA','4MM DROP','NATURAL']},
+
+  {id:25, cat:'running', name:'GPS Running Watch Pro',
+   img:'https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=480&q=80',
+   desc:'Reloj GPS multi-banda, monitoreo cardíaco, VO2Max, altímetro barométrico. 20h batería. 5ATM.',
+   price:520000, old:null, badge:'new', tags:['GPS','HR','5ATM']},
+
+  {id:26, cat:'running', name:'Mochila Hidratación 10L',
+   img:'https://images.unsplash.com/photo-1547949003-9792a18a2601?w=480&q=80',
+   desc:'Mochila running ultraligera 10L con bolsa 2L incluida, 3 bolsillos y reflectivos 360°.',
+   price:145000, old:null, badge:null, tags:['10L','2L AGUA','REFLECTIVO']},
+
+  {id:27, cat:'running', name:'Medias Compresión Running',
+   img:'https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=480&q=80',
+   desc:'Medias compresión graduada 15-20 mmHg para running. Refuerzo en talón y punta. Par.',
+   price:48000, old:null, badge:null, tags:['15-20mmHg','RUNNING','PAR']},
+
+  {id:28, cat:'running', name:'Cinturón Running Porta-Todo',
+   img:'https://images.unsplash.com/photo-1515955656352-a1fa3ffcd111?w=480&q=80',
+   desc:'Cinturón elástico con 2 bolsillos, soporte botella 500ml y reflectivos de seguridad.',
+   price:35000, old:null, badge:null, tags:['ELÁSTICO','PORTA-TODO','REFLECTIVO']},
+
+  // ── SUPLEMENTOS ──────────────────────────────
+  {id:29, cat:'suplementos', name:'Whey Protein 2kg Chocolate',
+   img:'https://images.unsplash.com/photo-1618944848141-c2e5c4e9e4f5?w=480&q=80',
+   desc:'Proteína suero aislada e hidrolizada. 27g proteína por porción, 5.5g BCAAs naturales. Sin azúcar.',
+   price:145000, old:175000, badge:'hot', tags:['27G PROT','BCAA','CHOCOLATE']},
+
+  {id:30, cat:'suplementos', name:'Whey Protein 2kg Vainilla',
+   img:'https://images.unsplash.com/photo-1579722820903-f2d1b24c4ad6?w=480&q=80',
+   desc:'Proteína suero aislada e hidrolizada. 27g proteína por porción. Sabor vainilla cremosa.',
+   price:145000, old:175000, badge:'hot', tags:['27G PROT','BCAA','VAINILLA']},
+
+  {id:31, cat:'suplementos', name:'Whey Protein 1kg Fresa',
+   img:'https://images.unsplash.com/photo-1550572017-edd951b55104?w=480&q=80',
+   desc:'Presentación 1kg. Proteína suero aislada 27g por porción. Sabor fresa natural.',
+   price:82000, old:null, badge:null, tags:['1KG','27G PROT','FRESA']},
+
+  {id:32, cat:'suplementos', name:'Creatina Monohidratada 300g',
+   img:'https://images.unsplash.com/photo-1607962837359-5e7e89f86776?w=480&q=80',
+   desc:'Creatina micronizada de grado farmacéutico. 5g por porción, 60 servicios. 99.9% pureza.',
+   price:68000, old:null, badge:'new', tags:['5G','60 SERV','GMP']},
+
+  {id:33, cat:'suplementos', name:'Pre-Workout Energy',
+   img:'https://images.unsplash.com/photo-1593079831268-3381b0db4a77?w=480&q=80',
+   desc:'Pre-entreno con 150mg cafeína natural, Beta-alanina y L-Citrulina. Energía sostenida 3-4h.',
+   price:85000, old:98000, badge:'off', tags:['150MG CAF','BETA-AL','L-CIT']},
+
+  {id:34, cat:'suplementos', name:'BCAA 2:1:1 300g',
+   img:'https://images.unsplash.com/photo-1594897030264-ab7d87efc473?w=480&q=80',
+   desc:'Aminoácidos ramificados ratio 2:1:1. 6g por porción. Reduce catabolismo muscular.',
+   price:72000, old:null, badge:null, tags:['6G','2:1:1','ANTICATABÓL.']},
+
+  {id:35, cat:'suplementos', name:'Glutamina Pura 300g',
+   img:'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=480&q=80',
+   desc:'L-Glutamina pura 5g por porción. Mejora recuperación muscular y sistema inmunológico.',
+   price:58000, old:null, badge:null, tags:['5G','RECUPERACIÓN','PURA']},
+
+  {id:36, cat:'suplementos', name:'Multivitamínico Sport 90 tab',
+   img:'https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=480&q=80',
+   desc:'Complejo vitamínico-mineral para deportistas. 23 vitaminas, Zinc, Magnesio, Vitamina D3.',
+   price:52000, old:null, badge:null, tags:['23 VIT.','ZINC','VIT D3']},
+
+  {id:37, cat:'suplementos', name:'Omega 3 Alta Pureza 60 cáps',
+   img:'https://images.unsplash.com/photo-1585435557343-3b092031a831?w=480&q=80',
+   desc:'Omega 3 de alta pureza 1000mg. EPA 180mg + DHA 120mg por cápsula. Antiinflamatorio.',
+   price:38000, old:null, badge:null, tags:['EPA+DHA','1000MG','60 CÁPS']},
+
+  {id:38, cat:'suplementos', name:'Proteína Vegana 1kg',
+   img:'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=480&q=80',
+   desc:'Proteína vegetal de guisante + arroz integral. 24g por porción. Sin gluten, sin soya.',
+   price:95000, old:null, badge:'new', tags:['VEGANA','SIN GLUTEN','24G']},
+
+  {id:39, cat:'suplementos', name:'L-Carnitina 1000mg 60 cáps',
+   img:'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=480&q=80',
+   desc:'L-Carnitina tartrato 1000mg por cápsula. Potencia la utilización de grasa como energía.',
+   price:45000, old:null, badge:null, tags:['1000MG','FAT BURN','TARTRATO']},
+
+  {id:40, cat:'suplementos', name:'Electrolitos Deportivos 500g',
+   img:'https://images.unsplash.com/photo-1625772452859-1c03d884c37b?w=480&q=80',
+   desc:'Mezcla de electrolitos para hidratación óptima. Sodio, Potasio, Magnesio y Vitamina C.',
+   price:42000, old:null, badge:null, tags:['ELECTROLITOS','HIDRATACIÓN','50 SERV']},
+
+  // ── ACCESORIOS ───────────────────────────────
+  {id:41, cat:'accesorios', name:'Guantes Entrenamiento Pro',
+   img:'https://images.unsplash.com/photo-1571731956672-f2b94d7dd0cb?w=480&q=80',
+   desc:'Palma de cuero sintético reforzado, almohadillas de gel 5mm. Velcro doble ajustable.',
+   price:55000, old:65000, badge:'off', tags:['GEL 5MM','CUERO SIN.','VELCRO']},
+
+  {id:42, cat:'accesorios', name:'Cinturón Lumbar Cuero 10mm',
+   img:'https://images.unsplash.com/photo-1598289431512-b97b0917affc?w=480&q=80',
+   desc:'Cinturón olímpico de cuero genuino 10mm de grosor. Ancho 10cm. Hebilla doble acero inoxidable.',
+   price:125000, old:null, badge:'new', tags:['CUERO 10MM','OLÍMPICO','ACERO INOX']},
+
+  {id:43, cat:'accesorios', name:'Shaker Premium 700ml',
+   img:'https://images.unsplash.com/photo-1559181567-c3190ca9d8b7?w=480&q=80',
+   desc:'Vaso mezclador 700ml BPA free con bola de acero inoxidable y compartimento para suplementos.',
+   price:28000, old:null, badge:null, tags:['700ML','BPA FREE','ACERO INOX']},
+
+  {id:44, cat:'accesorios', name:'Rodilleras Neopreno 5mm Par',
+   img:'https://images.unsplash.com/photo-1584466977773-e625c37cdd50?w=480&q=80',
+   desc:'Par de rodilleras de neopreno 5mm. Soporte rotuliano superior para sentadilla y press.',
+   price:65000, old:75000, badge:'off', tags:['NEOPRENO 5MM','SOPORTE','PAR']},
+
+  {id:45, cat:'accesorios', name:'Foam Roller 45cm Alta Densidad',
+   img:'https://images.unsplash.com/photo-1562088287-bde35a1ea917?w=480&q=80',
+   desc:'Foam roller de alta densidad 45cm. Liberación miofascial y recuperación muscular activa.',
+   price:48000, old:null, badge:null, tags:['45CM','ALTA DENSIDAD','MIOFASCIAL']},
+
+  {id:46, cat:'accesorios', name:'Foam Roller 90cm Pro Textura',
+   img:'https://images.unsplash.com/photo-1571019613576-2b22c76fd955?w=480&q=80',
+   desc:'Foam roller profesional 90cm con textura de masaje profundo. Para gym y uso clínico.',
+   price:78000, old:null, badge:'new', tags:['90CM','MASAJE PROFUNDO','PRO']},
+
+  {id:47, cat:'accesorios', name:'Bandas de Resistencia Set 5',
+   img:'https://images.unsplash.com/photo-1598632640487-6ea4a4e8b963?w=480&q=80',
+   desc:'Set de 5 bandas de resistencia en látex natural: XL, L, M, S y XS. Incluye bolsa.',
+   price:55000, old:null, badge:null, tags:['5 NIVELES','LÁTEX','CON BOLSA']},
+
+  {id:48, cat:'accesorios', name:'Cuerda de Saltar Speed',
+   img:'https://images.unsplash.com/photo-1546519638-68e109498ffc?w=480&q=80',
+   desc:'Cuerda de saltar con rodamiento de alta velocidad. Ajustable a 2.8m. Cable de acero.',
+   price:38000, old:null, badge:null, tags:['RODAMIENTO','AJUSTABLE','CABLE ACERO']},
+
+  {id:49, cat:'accesorios', name:'Muñequeras Soporte 50cm Par',
+   img:'https://images.unsplash.com/photo-1530915534664-4ac6423a5e0a?w=480&q=80',
+   desc:'Muñequeras elásticas de 50cm con soporte adicional. Ideales para press y levantamiento.',
+   price:32000, old:null, badge:null, tags:['50CM','SOPORTE','PAR']},
+
+  {id:50, cat:'accesorios', name:'Tobilleras Lastradas 2kg Par',
+   img:'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=480&q=80',
+   desc:'Par de tobilleras lastradas 1kg cada una. Añade resistencia a ejercicios de piernas.',
+   price:42000, old:null, badge:null, tags:['1KG C/U','PAR','RESISTENCIA']},
+
+  {id:51, cat:'accesorios', name:'Colchoneta Gym 10mm NBR',
+   img:'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=480&q=80',
+   desc:'Colchoneta antideslizante 10mm de espuma NBR. Para yoga, pilates y stretching. 183×61cm.',
+   price:55000, old:null, badge:null, tags:['10MM','ANTIDESL.','183CM']},
+
+  {id:52, cat:'accesorios', name:'Barra Dominadas para Puerta',
+   img:'https://images.unsplash.com/photo-1598971639058-fab3c3109a86?w=480&q=80',
+   desc:'Barra de dominadas sin tornillos para puertas de 60-100cm. Soporta hasta 120kg.',
+   price:68000, old:null, badge:null, tags:['SIN TORNILLOS','60-100CM','120KG']},
+
+  {id:53, cat:'accesorios', name:'Rueda Ab Roller con Rodillera',
+   img:'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=480&q=80',
+   desc:'Rueda abdominal con rodamiento de doble precisión. Incluye rodillera acolchada.',
+   price:38000, old:null, badge:null, tags:['ABDOMINAL','RODAMIENTO DOBLE','+ RODILLERA']},
+
+  {id:54, cat:'accesorios', name:'Bolsa Gym Impermeable 40L',
+   img:'https://images.unsplash.com/photo-1547949003-9792a18a2601?w=480&q=80',
+   desc:'Bolsa deportiva impermeable 40L. Compartimento zapatos aislado, bolsillos laterales.',
+   price:75000, old:null, badge:'new', tags:['40L','IMPERMEABLE','BOLSILLO ZAPATOS']},
+
+  {id:55, cat:'accesorios', name:'Botella Térmica Acero 750ml',
+   img:'https://images.unsplash.com/photo-1523362628745-0c100150b504?w=480&q=80',
+   desc:'Botella térmica de acero inoxidable 750ml. Mantiene frío 24h y caliente 12h.',
+   price:48000, old:null, badge:null, tags:['750ML','ACERO INOX','TÉRMICA']},
+
+  {id:56, cat:'accesorios', name:'Toalla Microfibra Deportiva',
+   img:'https://images.unsplash.com/photo-1582735689369-4fe89db7114c?w=480&q=80',
+   desc:'Toalla de microfibra de secado ultrarrápido. 80×130cm. Ideal para gym y outdoors.',
+   price:28000, old:null, badge:null, tags:['MICROFIBRA','SECADO RÁPIDO','80X130CM']},
+
+  {id:57, cat:'accesorios', name:'Correas para Jalón Cuero',
+   img:'https://images.unsplash.com/photo-1576678927484-cc907957088c?w=480&q=80',
+   desc:'Correas de agarre en cuero genuino para jalón y peso muerto. Par. Largo ajustable.',
+   price:45000, old:null, badge:null, tags:['CUERO','JALÓN','PAR']},
+
+  {id:58, cat:'accesorios', name:'Set Bandas Elásticas Mini 3pcs',
+   img:'https://images.unsplash.com/photo-1554284126-aa88f22d8b74?w=480&q=80',
+   desc:'Set de 3 mini bandas elásticas para activación de glúteos, cadera y abdomen. Látex.',
+   price:25000, old:null, badge:null, tags:['MINI BAND','GLÚTEOS','SET 3']},
+
+  {id:59, cat:'accesorios', name:'Cinta Kinesiológica 5m',
+   img:'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=480&q=80',
+   desc:'Cinta kinesiológica elástica 5m. Para prevención y recuperación de lesiones deportivas.',
+   price:18000, old:null, badge:null, tags:['KINESIO','5M','PREVENTIVA']},
+
+  {id:60, cat:'accesorios', name:'Masajeador Eléctrico Percusión',
+   img:'https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=480&q=80',
+   desc:'Pistola de masaje por percusión 6 velocidades. 4 cabezales intercambiables. Batería 6h.',
+   price:185000, old:220000, badge:'hot', tags:['PERCUSIÓN','6 VELOCIDADES','6H BATERÍA']}
+];
+
+// ═══════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════
+var cart = JSON.parse(localStorage.getItem('ail-cart') || '[]');
+var curCat = 'all', curSearch = '', curSort = '';
+
+// ═══════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════
+window.onload = function() {
+  var sv = localStorage.getItem('ail-theme');
+  if (sv) { document.documentElement.setAttribute('data-theme', sv); document.getElementById('tLbl').textContent = sv === 'light' ? 'CLARO' : 'OSCURO'; }
+  renderProducts();
+  renderCart();
+};
+
+// Cursor
+var cur = document.getElementById('cur'), curR = document.getElementById('curR');
+var mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove', function(e){ mx=e.clientX; my=e.clientY; cur.style.left=(mx-5)+'px'; cur.style.top=(my-5)+'px'; });
+(function a(){ rx+=(mx-rx)*.12; ry+=(my-ry)*.12; curR.style.left=(rx-18)+'px'; curR.style.top=(ry-18)+'px'; requestAnimationFrame(a); })();
+
+function toggleTheme(){
+  var h=document.documentElement, d=h.getAttribute('data-theme')==='dark';
+  h.setAttribute('data-theme', d?'light':'dark');
+  document.getElementById('tLbl').textContent = d?'CLARO':'OSCURO';
+  localStorage.setItem('ail-theme', d?'light':'dark');
+}
+
+// ═══════════════════════════════════════════════
+// FILTER / SEARCH / SORT
+// ═══════════════════════════════════════════════
+function filterCat(cat, btn) {
+  curCat = cat;
+  document.querySelectorAll('.fbtn').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  renderProducts();
+}
+function doSearch(v){ curSearch = v.toLowerCase(); renderProducts(); }
+function doSort(v){ curSort = v; renderProducts(); }
+
+function getList() {
+  var list = P.slice();
+  if (curCat !== 'all') list = list.filter(function(p){ return p.cat === curCat; });
+  if (curSearch) list = list.filter(function(p){ return p.name.toLowerCase().includes(curSearch) || p.desc.toLowerCase().includes(curSearch); });
+  if (curSort === 'pa') list.sort(function(a,b){ return a.price - b.price; });
+  else if (curSort === 'pd') list.sort(function(a,b){ return b.price - a.price; });
+  else if (curSort === 'na') list.sort(function(a,b){ return a.name.localeCompare(b.name); });
+  return list;
+}
+
+// ═══════════════════════════════════════════════
+// RENDER PRODUCTS
+// ═══════════════════════════════════════════════
+function renderProducts() {
+  var grid = document.getElementById('grid');
+  var list = getList();
+  document.getElementById('catCount').textContent = list.length + ' PRODUCTO' + (list.length!==1?'S':'');
+
+  if (!list.length) {
+    grid.innerHTML = '<div class="empty"><span class="empty-ico">🔍</span><div class="empty-txt">SIN RESULTADOS</div></div>';
+    return;
+  }
+
+  grid.innerHTML = list.map(function(p) {
+    var inCart = cart.some(function(c){ return c.id===p.id; });
+    var badge = p.badge ? '<span class="prod-badge badge-'+p.badge+'">'+(p.badge==='new'?'NUEVO':p.badge==='hot'?'🔥 TOP':'OFERTA')+'</span>' : '';
+    var oldP = p.old ? '<div class="price-old">$ '+p.old.toLocaleString('es-CO')+'</div>' : '';
+    var tags = (p.tags||[]).map(function(t){ return '<span class="ptag">'+t+'</span>'; }).join('');
+    return '<div class="prod-card" id="card-'+p.id+'">' +
+      badge +
+      '<div class="prod-img">' +
+        '<img src="'+p.img+'" alt="'+p.name+'" loading="lazy" onerror="this.parentElement.style.background=\'var(--surface)\';this.remove()">' +
+        '<div class="prod-img-ov"></div>' +
+        '<button class="quick-view" onclick="openModal('+p.id+')">VER DETALLE</button>' +
+      '</div>' +
+      '<div class="prod-info">' +
+        '<div class="prod-cat">// '+p.cat.toUpperCase()+'</div>' +
+        '<div class="prod-name">'+p.name+'</div>' +
+        '<div class="prod-desc">'+p.desc+'</div>' +
+        '<div class="prod-tags">'+tags+'</div>' +
+      '</div>' +
+      '<div class="prod-footer">' +
+        '<div class="price-wrap">'+oldP+'<div class="price">$ '+p.price.toLocaleString('es-CO')+'</div></div>' +
+        '<button class="btn-cart'+(inCart?' added':'')+'" id="btn-'+p.id+'" onclick="addToCart('+p.id+')">'+(inCart?'✓ LISTO':'+ CARRITO')+'</button>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+}
+
+// ═══════════════════════════════════════════════
+// CART
+// ═══════════════════════════════════════════════
+function addToCart(id) {
+  var p = P.find(function(x){ return x.id===id; });
+  var ex = cart.find(function(x){ return x.id===id; });
+  if (ex) ex.qty++; else cart.push({id:id, qty:1});
+  saveCart(); renderCart();
+  var b = document.getElementById('btn-'+id);
+  if (b) { b.textContent='✓ LISTO'; b.classList.add('added'); }
+  showToast(p.name.substring(0,28)+' agregado');
+}
+function removeFromCart(id) {
+  cart = cart.filter(function(x){ return x.id!==id; });
+  saveCart(); renderCart();
+  var b = document.getElementById('btn-'+id);
+  if (b) { b.textContent='+ CARRITO'; b.classList.remove('added'); }
+}
+function changeQty(id, d) {
+  var item = cart.find(function(x){ return x.id===id; });
+  if (!item) return;
+  item.qty += d;
+  if (item.qty <= 0) removeFromCart(id); else { saveCart(); renderCart(); }
+}
+function clearCart() {
+  cart = []; saveCart(); renderCart();
+  document.querySelectorAll('.btn-cart.added').forEach(function(b){ b.textContent='+ CARRITO'; b.classList.remove('added'); });
+}
+function saveCart() { localStorage.setItem('ail-cart', JSON.stringify(cart)); }
+
+function renderCart() {
+  var container = document.getElementById('cartItems');
+  var badge = document.getElementById('cartBadge');
+  var sumEl = document.getElementById('cartSum');
+  var btnCO = document.getElementById('btnCO');
+  var total = cart.reduce(function(s,c){ var p=P.find(function(x){return x.id===c.id;}); return s+(p?p.price*c.qty:0); }, 0);
+  var qty = cart.reduce(function(s,c){ return s+c.qty; }, 0);
+
+  badge.textContent = qty;
+  badge.classList.add('bump');
+  setTimeout(function(){ badge.classList.remove('bump'); }, 300);
+
+  if (!cart.length) {
+    container.innerHTML = '<div class="cart-empty"><span class="cart-empty-ico">🛒</span><div class="cart-empty-txt">CARRITO VACÍO</div></div>';
+    sumEl.innerHTML = ''; btnCO.disabled = true; return;
+  }
+
+  container.innerHTML = cart.map(function(c) {
+    var p = P.find(function(x){ return x.id===c.id; });
+    if (!p) return '';
+    return '<div class="citem">' +
+      '<img class="citem-img" src="'+p.img+'" alt="'+p.name+'" onerror="this.style.display=\'none\'">' +
+      '<div class="citem-info">' +
+        '<div class="citem-name">'+p.name+'</div>' +
+        '<div class="citem-price">$ '+(p.price*c.qty).toLocaleString('es-CO')+'</div>' +
+        '<div class="citem-ctrl">' +
+          '<button class="qty-btn" onclick="changeQty('+p.id+',-1)">−</button>' +
+          '<span class="qty-num">'+c.qty+'</span>' +
+          '<button class="qty-btn" onclick="changeQty('+p.id+',1)">+</button>' +
+        '</div>' +
+      '</div>' +
+      '<button class="citem-del" onclick="removeFromCart('+p.id+')">🗑</button>' +
+    '</div>';
+  }).join('');
+
+  var shipping = total > 300000 ? 0 : 15000;
+  sumEl.innerHTML =
+    '<div class="sum-row"><span class="sum-lbl">SUBTOTAL</span><span class="sum-val">$ '+total.toLocaleString('es-CO')+'</span></div>' +
+    '<div class="sum-row"><span class="sum-lbl">ENVÍO</span><span class="sum-val">'+(shipping===0?'<span style="color:var(--accent)">GRATIS ✓</span>':'$ '+shipping.toLocaleString('es-CO'))+'</span></div>' +
+    '<div class="sum-div"></div>' +
+    '<div class="sum-row sum-total"><span class="sum-lbl">TOTAL</span><span class="sum-val">$ '+(total+shipping).toLocaleString('es-CO')+'</span></div>' +
+    (shipping===0?'<div style="font-family:\'Share Tech Mono\',monospace;font-size:.52rem;color:var(--accent);letter-spacing:1px;text-align:right;margin-top:.25rem">✓ ENVÍO GRATIS EN PEDIDOS +$300.000</div>':'<div style="font-family:\'Share Tech Mono\',monospace;font-size:.52rem;color:var(--muted);letter-spacing:1px;text-align:right;margin-top:.25rem">ENVÍO GRATIS EN PEDIDOS +$300.000</div>');
+  btnCO.disabled = false;
+}
+
+function openCart(){ document.getElementById('cartPanel').classList.add('open'); document.getElementById('cartOv').classList.add('open'); }
+function closeCart(){ document.getElementById('cartPanel').classList.remove('open'); document.getElementById('cartOv').classList.remove('open'); }
+
+// ═══════════════════════════════════════════════
+// CHECKOUT — MercadoPago
+// ═══════════════════════════════════════════════
+function doCheckout() {
+  var total = cart.reduce(function(s,c){ var p=P.find(function(x){return x.id===c.id;}); return s+(p?p.price*c.qty:0); }, 0);
+  var ship = total > 300000 ? 0 : 15000;
+  var grand = total + ship;
+
+  document.getElementById('coItems').innerHTML = cart.map(function(c) {
+    var p = P.find(function(x){ return x.id===c.id; });
+    return p ? '<div class="co-item"><span>'+c.qty+'× '+p.name.substring(0,32)+'</span><span>$ '+(p.price*c.qty).toLocaleString('es-CO')+'</span></div>' : '';
+  }).join('');
+
+  document.getElementById('coSub').textContent = '$ ' + total.toLocaleString('es-CO');
+  document.getElementById('coShip').textContent = ship === 0 ? 'GRATIS ✓' : '$ ' + ship.toLocaleString('es-CO');
+  document.getElementById('coTot').textContent = '$ ' + grand.toLocaleString('es-CO');
+  document.getElementById('coGrand').dataset.v = grand;
+
+  closeCart();
+  document.getElementById('coOv').classList.add('open');
+}
+function closeCheckout(){ document.getElementById('coOv').classList.remove('open'); }
+
+function submitOrder(e) {
+  e.preventDefault();
+  var btn = document.getElementById('paybtn');
+  var name = document.getElementById('coName').value;
+  var email = document.getElementById('coEmail').value;
+  var grand = parseInt(document.getElementById('coGrand').dataset.v);
+
+  btn.textContent = '⏳ CONECTANDO CON MERCADOPAGO...';
+  btn.disabled = true;
+
+  // ─────────────────────────────────────────────
+  // PARA ACTIVAR MERCADOPAGO REAL:
+  // 1. Crea cuenta en mercadopago.com.co
+  // 2. Panel → Desarrolladores → Credenciales
+  // 3. Copia tu PUBLIC_KEY y ACCESS_TOKEN
+  // 4. Crea una Netlify Function que llame a la
+  //    API de MP para crear la preferencia y
+  //    devuelva el init_point (URL de pago)
+  // 5. Reemplaza el setTimeout por:
+  //    fetch('/api/create-order', {...})
+  //    .then(r=>r.json())
+  //    .then(d=>window.location.href=d.init_point)
+  // Docs: mercadopago.com.co/developers
+  // ─────────────────────────────────────────────
+
+  setTimeout(function() {
+    document.getElementById('coOv').classList.remove('open');
+    document.getElementById('coForm').reset();
+    btn.textContent = '💳 PAGAR CON MERCADOPAGO';
+    btn.disabled = false;
+    cart = []; saveCart(); renderCart(); renderProducts();
+    showSuccess(name, email, grand);
+  }, 2000);
+}
+
+function showSuccess(name, email, total) {
+  var ov = document.createElement('div');
+  ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:800;display:flex;align-items:center;justify-content:center;padding:1rem;';
+  ov.innerHTML =
+    '<div style="background:var(--card);border:1px solid var(--border);max-width:400px;width:100%;padding:2.8rem 2.2rem;text-align:center;">' +
+    '<div style="font-size:3rem;margin-bottom:.8rem">✅</div>' +
+    '<div style="font-family:\'Bebas Neue\',sans-serif;font-size:1.85rem;letter-spacing:4px;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:.6rem">¡PEDIDO RECIBIDO!</div>' +
+    '<div style="font-family:\'Share Tech Mono\',monospace;font-size:.63rem;color:var(--muted);letter-spacing:1px;line-height:1.95;margin-bottom:1.4rem">' +
+    'Hola <strong style="color:var(--text)">'+name+'</strong><br>' +
+    'Tu pedido de <strong style="color:var(--accent)">$ '+total.toLocaleString('es-CO')+'</strong> fue registrado.<br>' +
+    'Recibirás confirmación en <strong style="color:var(--text)">'+email+'</strong><br>' +
+    'y te contactaremos para coordinar pago y envío<br>desde Santander, Colombia.' +
+    '</div>' +
+    '<button onclick="this.parentElement.parentElement.remove()" style="background:var(--accent);color:#050507;border:none;padding:.85rem 2rem;font-family:\'Bebas Neue\',sans-serif;font-size:1.05rem;letter-spacing:3px;cursor:pointer;width:100%">CERRAR ▸</button>' +
+    '</div>';
+  document.body.appendChild(ov);
+}
+
+// ═══════════════════════════════════════════════
+// PRODUCT MODAL
+// ═══════════════════════════════════════════════
+function openModal(id) {
+  var p = P.find(function(x){ return x.id===id; });
+  if (!p) return;
+  var oldP = p.old ? '<span style="font-family:\'Share Tech Mono\',monospace;font-size:.62rem;color:var(--muted);text-decoration:line-through;margin-right:.4rem">$'+p.old.toLocaleString('es-CO')+'</span>' : '';
+  var inCart = cart.some(function(c){ return c.id===id; });
+  var tags = (p.tags||[]).map(function(t){ return '<span class="ptag">'+t+'</span>'; }).join('');
+  document.getElementById('modalContent').innerHTML =
+    '<img class="modal-img" src="'+p.img+'" alt="'+p.name+'" onerror="this.style.display=\'none\'">' +
+    '<div class="modal-body">' +
+    '<div class="modal-cat">// '+p.cat.toUpperCase()+'</div>' +
+    '<div class="modal-name">'+p.name+'</div>' +
+    '<div class="modal-desc">'+p.desc+'</div>' +
+    '<div style="display:flex;gap:.35rem;flex-wrap:wrap;margin-bottom:1rem">'+tags+'</div>' +
+    '<div class="modal-foot">' +
+    '<div class="modal-price">'+oldP+'$ '+p.price.toLocaleString('es-CO')+'</div>' +
+    '<button class="btn-cart'+(inCart?' added':'')+'" id="mbtn-'+id+'" onclick="addToCart('+id+');document.getElementById(\'mbtn-'+id+'\').textContent=\'✓ LISTO\';document.getElementById(\'mbtn-'+id+'\').classList.add(\'added\')">'+(inCart?'✓ LISTO':'+ CARRITO')+'</button>' +
+    '</div></div>';
+  document.getElementById('modalOv').classList.add('open');
+}
+function closeModalOv(e){ if(e.target===document.getElementById('modalOv')) closeModal(); }
+function closeModal(){ document.getElementById('modalOv').classList.remove('open'); }
+
+// TOAST
+function showToast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg.toUpperCase();
+  t.classList.add('show');
+  setTimeout(function(){ t.classList.remove('show'); }, 2200);
+}
+</script>
+</body>
+</html>
